@@ -9,10 +9,10 @@ export interface TimelineItem {
 }
 
 export interface FormatRow {
+  stage: string;
   project: string;
-  qualifier: string[];
-  final: string[];
-  slots: string;
+  format: string[];
+  result: string;
 }
 
 export interface Prize {
@@ -38,20 +38,28 @@ export const timeline: TimelineItem[] = [
     no: '02',
     title: '线上预选',
     en: 'Qualifier',
-    desc: '在指定曲池中完成比赛曲目，按要求提交完整成绩录屏。按成绩排名晋级决赛，具体名额待公布。',
+    desc: 'Phigros 单项目。在指定曲池中完成比赛曲目，按要求提交完整成绩录屏。按成绩排名晋级小组赛，具体名额待公布。',
     time: '报名结束后',
-    tag: '待公布',
+    tag: '赛段 01',
   },
   {
     no: '03',
-    title: '线上决赛',
-    en: 'Final',
-    desc: '直播对抗，裁判全程记录。具体对阵、选曲与 BO 流程将随规则一并公布。决赛计划进行直播，平台待定。',
+    title: '小组赛',
+    en: 'Group Stage',
+    desc: 'Phigros 单项目。晋级选手按组委会公布的分组进行比赛。分组方式、每组人数、对阵与晋级名额待公布。',
     time: '预选结束后',
-    tag: '待公布',
+    tag: '赛段 02',
   },
   {
     no: '04',
+    title: '线上决赛',
+    en: 'Final',
+    desc: 'Phigros + Phira。直播对抗，裁判全程记录。Phira 在本赛段加入，具体计分方式、对阵与 BO 流程待公布。',
+    time: '小组赛结束后',
+    tag: '赛段 03',
+  },
+  {
+    no: '05',
     title: '结果与颁奖',
     en: 'Results',
     desc: '公布最终名次与奖项，发放奖品与纪念品。获奖者将通过报名时留下的联系方式收到通知。',
@@ -62,16 +70,22 @@ export const timeline: TimelineItem[] = [
 
 export const formatRows: FormatRow[] = [
   {
+    stage: '预选',
     project: 'Phigros',
-    qualifier: ['指定曲池', '完整成绩录屏'],
-    final: ['直播对抗', 'BO 与选曲流程待公布'],
-    slots: '待公布',
+    format: ['指定曲池', '完整成绩录屏'],
+    result: '晋级小组赛 · 名额待公布',
   },
   {
-    project: 'Phira',
-    qualifier: ['指定谱池', '完整成绩录屏'],
-    final: ['直播对抗', '选曲 / Ban 流程待公布'],
-    slots: '待公布',
+    stage: '小组赛',
+    project: 'Phigros',
+    format: ['分组比赛', '具体形式待公布'],
+    result: '晋级决赛 · 名额待公布',
+  },
+  {
+    stage: '决赛',
+    project: 'Phigros + Phira',
+    format: ['直播对抗', '计分与流程待公布'],
+    result: '名次与奖项待公布',
   },
 ];
 

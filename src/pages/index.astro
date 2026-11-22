@@ -3,8 +3,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { abs, u } from '../lib/base';
 
 const title = "猫二杯 · STRIVE \"2\" PURRFFECT｜校园民间音游比赛";
-const description = "猫二杯（STRIVE \"2\" PURRFFECT）是面向校园与社区音游玩家的民间线上音游比赛，设 Phigros 与 Phira 两个项目。赛事筹备中，报名信息即将公布。";
-const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSite", "name": "猫二杯 · STRIVE \"2\" PURRFFECT", "alternateName": "猫二杯", "url": abs('/'), "description": "面向校园与社区音游玩家的民间线上音游比赛，设 Phigros 与 Phira 两个项目。", "inLanguage": "zh-CN"});
+const description = "猫二杯（STRIVE \"2\" PURRFFECT）是面向校园与社区音游玩家的民间线上音游比赛，设 Phigros 与 Phira 两个项目，分预选、小组赛、决赛三个赛段，Phira 于决赛加入。";
+const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSite", "name": "猫二杯 · STRIVE \"2\" PURRFFECT", "alternateName": "猫二杯", "url": abs('/'), "description": "面向校园与社区音游玩家的民间线上音游比赛，设 Phigros 与 Phira 两个项目，分预选、小组赛、决赛三个赛段，Phira 于决赛加入。", "inLanguage": "zh-CN"});
 ---
 
 <BaseLayout title={title} description={description} path="/" jsonLd={jsonLd}>
@@ -116,7 +116,7 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
         <div class="about-grid">
           <div class="about-copy reveal">
             <p class="lead">猫二杯是一场面向校园与社区音游玩家的民间线上比赛。我们想做的不是又一张冷冰冰的榜单，而是一个让同好认真打歌、互相认识、玩得尽兴的周末。</p>
-            <p>比赛设 Phigros 与 Phira 两个项目，采用线上预选与决赛。没有复杂的门槛，也不看你的设备有多贵——只看你愿不愿意为一次 Perfect 反复重来。</p>
+            <p>比赛设 Phigros 与 Phira 两个项目，分为预选、小组赛、决赛三个赛段；预选与小组赛仅比 Phigros，Phira 在决赛加入。没有复杂的门槛，也不看你的设备有多贵——只看你愿不愿意为一次 Perfect 反复重来。</p>
             <p>这大概就是「STRIVE」的意思：反复尝试，直到接近完美。至于「2」和「PURRFFECT」，是我们夹带的一点私货。</p>
             <div class="about-signature">
               <img class="sig-mark" src={u('/assets/img/logo-white.png')} alt="" width="729" height="638" loading="lazy">
@@ -162,7 +162,7 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           </div>
           <div class="stat">
             <p class="stat-value"><span>03</span><span class="unit">Stages</span></p>
-            <p class="stat-label">报名 / 预选 / 决赛</p>
+            <p class="stat-label">预选 / 小组赛 / 决赛</p>
           </div>
           <div class="stat">
             <p class="stat-value"><span>∞</span><span class="unit">Retry</span></p>
@@ -179,7 +179,7 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           <p class="section-label">02 / Projects</p>
           <div class="section-head-right">
             <h2 class="section-title">两个项目，<br>同一种执着。</h2>
-            <p class="section-lead">Phigros 与 Phira，两条不同的读谱路径，同一个目标：在正确的时机，按下正确的键。</p>
+            <p class="section-lead">Phigros 与 Phira，两条不同的读谱路径，同一个目标：在正确的时机，按下正确的键。Phigros 贯穿三个赛段，Phira 在决赛加入。</p>
           </div>
         </div>
 
@@ -193,7 +193,7 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
             <div class="game-card-body">
               <h3 class="game-card-name">Phigros</h3>
               <p class="game-card-meta">iOS · Android / 指定曲池 / 线上</p>
-              <p class="game-card-desc">在判定线与音符之间寻找属于自己的节奏。预选赛以指定曲目成绩排名，决赛采用直播对抗。设备不限，但每一次击打都要经得起回放。</p>
+              <p class="game-card-desc">在判定线与音符之间寻找属于自己的节奏。预选与小组赛以指定曲目成绩晋级，决赛采用直播对抗。设备不限，但每一次击打都要经得起回放。</p>
             </div>
             <div class="game-card-footer">
               <div class="game-card-tags">
@@ -207,18 +207,18 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
 
           <a class="game-card game-card--phira reveal" href={u('/rules/#phira')} style="--delay: .08s">
             <div class="game-card-top">
-              <span class="game-card-index">Project 02 / Multi-platform</span>
-              <span class="tag">单人赛</span>
+              <span class="game-card-index">Project 02 / Final Stage</span>
+              <span class="tag">决赛加入</span>
             </div>
             <img class="game-card-watermark" src={u('/assets/img/logo-halftone-white.png')} alt="" width="862" height="754" loading="lazy" aria-hidden="true">
             <div class="game-card-body">
               <h3 class="game-card-name">Phira</h3>
-              <p class="game-card-meta">多平台 / 指定谱池 / 线上</p>
-              <p class="game-card-desc">社区谱面的无限可能。预选与决赛将围绕指定谱面展开，考验的不只是准度，还有读谱、稳定性和临场判断。禁止修改谱面，也禁止小看任何一张自制谱。</p>
+              <p class="game-card-meta">多平台 / 指定谱池 / 仅决赛</p>
+              <p class="game-card-desc">社区谱面的无限可能。Phira 在决赛阶段加入，围绕指定谱面展开，考验的不只是准度，还有读谱、稳定性和临场判断。禁止修改谱面，也禁止小看任何一张自制谱。</p>
             </div>
             <div class="game-card-footer">
               <div class="game-card-tags">
-                <span>社区谱面</span><span>·</span><span>指定谱池</span><span>·</span><span>直播决赛</span>
+                <span>社区谱面</span><span>·</span><span>指定谱池</span><span>·</span><span>决赛加入</span>
               </div>
               <span class="game-card-arrow" aria-hidden="true">
                 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M5 3h8v8"/></svg>
@@ -235,8 +235,8 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
         <div class="section-head reveal">
           <p class="section-label">03 / Format</p>
           <div class="section-head-right">
-            <h2 class="section-title">从报名到决赛，<br>只要三步。</h2>
-            <p class="section-lead">线上进行，个人参赛。具体的比赛日期、曲池与晋级名额将在报名开启时一并公布。</p>
+            <h2 class="section-title">三个赛段，<br>一步一步。</h2>
+            <p class="section-lead">线上进行，个人参赛。预选与小组赛仅设 Phigros，决赛加入 Phira；具体日期、曲池与晋级名额将在报名开启时一并公布。</p>
           </div>
         </div>
 
@@ -244,28 +244,28 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           <article class="step reveal">
             <p class="step-num">01</p>
             <span class="step-status">待公布 / TBA</span>
-            <h3 class="step-title">报名</h3>
-            <p class="step-en">Registration</p>
-            <p class="step-text">填写报名表，提交游戏 ID 与联系方式。报名通道开放时间与报名要求将在近期公布。</p>
+            <h3 class="step-title">预选</h3>
+            <p class="step-en">Qualifier</p>
+            <p class="step-text">Phigros 单项目。在指定曲池中完成比赛曲目，提交完整成绩录屏，按成绩排名晋级小组赛。</p>
           </article>
           <article class="step reveal" style="--delay: .06s">
             <p class="step-num">02</p>
             <span class="step-status">待公布 / TBA</span>
-            <h3 class="step-title">预选</h3>
-            <p class="step-en">Qualifier</p>
-            <p class="step-text">在指定曲池中完成比赛曲目，提交完整成绩录屏。按成绩排名晋级决赛，线上进行。</p>
+            <h3 class="step-title">小组赛</h3>
+            <p class="step-en">Group Stage</p>
+            <p class="step-text">Phigros 单项目。晋级选手按分组比赛，争夺决赛席位；分组方式与晋级名额待公布。</p>
           </article>
           <article class="step reveal" style="--delay: .12s">
             <p class="step-num">03</p>
             <span class="step-status">待公布 / TBA</span>
             <h3 class="step-title">决赛</h3>
             <p class="step-en">Final</p>
-            <p class="step-text">直播对抗，裁判全程记录。决出本届猫二杯冠军，也决出谁才是真正的「猫」。 </p>
+            <p class="step-text">Phigros + Phira。直播对抗，裁判全程记录。Phira 在本赛段加入，具体计分与对阵流程待公布。</p>
           </article>
         </div>
 
         <div class="format-note reveal">
-          <p>赛程与规则仍在校对中，最终版本以报名公告为准。</p>
+          <p>报名与结果公布不计入赛段。赛程与规则仍在校对中，最终版本以报名公告为准。</p>
           <a class="arrow-link" href={u('/schedule/')}>查看完整赛程 <span>↗</span></a>
         </div>
       </div>

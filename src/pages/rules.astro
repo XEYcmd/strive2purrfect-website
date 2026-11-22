@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
 
 const title = "比赛规则（草案）｜猫二杯 · STRIVE \"2\" PURRFFECT";
-const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Phira 项目细则、公平竞技、申诉流程与其他说明。最终版本将在报名开启时发布。";
+const description = "猫二杯比赛规则草案：通用规则、Phigros 三个赛段细则、Phira 决赛细则、公平竞技、申诉流程与其他说明。最终版本将在报名开启时发布。";
 ---
 
 <BaseLayout title={title} description={description} path="/rules/">
@@ -18,7 +18,7 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
         </nav>
         <p class="eyebrow">Rules / 比赛规则</p>
         <h1 class="page-title">比赛规则<br>（草案）</h1>
-        <p class="page-intro">以下为规则框架草案，最终版本将在报名开启时发布。所有参赛者需在报名时确认并遵守最终规则。如果你发现漏洞或不合理之处，欢迎在报名开启后通过选手群提出。</p>
+        <p class="page-intro">比赛分预选、小组赛、决赛三个赛段：预选与小组赛仅设 Phigros，Phira 在决赛加入。以下为规则框架草案，最终版本将在报名开启时发布。所有参赛者需在报名时确认并遵守最终规则。如果你发现漏洞或不合理之处，欢迎在报名开启后通过选手群提出。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Version / 版本</dt>
@@ -30,7 +30,7 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
           </div>
           <div class="page-meta-item">
             <dt>Applies to / 适用</dt>
-            <dd>Phigros / Phira</dd>
+            <dd>Phigros 全赛段 / Phira 决赛</dd>
           </div>
           <div class="page-meta-item">
             <dt>Status / 状态</dt>
@@ -52,7 +52,7 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
             <p class="toc-title">Contents / 目录</p>
             <a href="#general"><span>01</span>通用规则</a>
             <a href="#phigros"><span>02</span>Phigros 项目</a>
-            <a href="#phira"><span>03</span>Phira 项目</a>
+            <a href="#phira"><span>03</span>Phira 项目（决赛）</a>
             <a href="#fair-play"><span>04</span>公平竞技</a>
             <a href="#appeal"><span>05</span>申诉与异议</a>
             <a href="#other"><span>06</span>其他说明</a>
@@ -68,7 +68,8 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
               <ol class="rule-list">
                 <li><strong>参赛资格：</strong>个人参赛，不限年龄、学校、地区与段位。未成年人需征得监护人同意。同一参赛者在同一项目中只能使用一个账号报名。</li>
                 <li><strong>报名信息：</strong>报名时需提供有效的游戏 ID、联系方式与设备信息。信息变更需在比赛开始前告知组委会，未经确认不得更换账号。</li>
-                <li><strong>比赛形式：</strong>全程线上进行。预选阶段提交成绩录屏，决赛阶段进行直播或录屏对抗。具体平台与直播安排待公布。</li>
+                <li><strong>赛段结构：</strong>比赛分为预选、小组赛、决赛三个赛段。预选与小组赛仅设 Phigros，Phira 仅在决赛阶段加入。</li>
+                <li><strong>比赛形式：</strong>全程线上进行。预选与小组赛提交成绩录屏，决赛进行直播或录屏对抗。具体平台与直播安排待公布。</li>
                 <li><strong>录屏要求：</strong>需全程连续录制，不得剪辑、加速或拼接。画面应包含游戏 ID、选曲、游玩过程与结算。建议保留原始文件直至赛事结束。</li>
                 <li><strong>赛程沟通：</strong>以官网和选手群公告为准。参赛者需在指定时间内响应赛程安排。无故迟到或失联可能被判负，具体情况由裁判组裁定。</li>
                 <li><strong>设备与网络：</strong>参赛者自备设备与网络，建议准备备用设备与网络方案。因个人设备、网络或操作失误导致的成绩问题，组委会不承担补赛责任，最终规则另有规定的除外。</li>
@@ -85,7 +86,8 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
               </div>
               <ol class="rule-list">
                 <li><strong>游戏版本：</strong>以组委会指定的游戏版本为准。禁止修改客户端、使用非官方版本或任何影响判定的辅助工具。</li>
-                <li><strong>曲池与难度：</strong>预选与决赛的曲池、难度、提交次数将在报名公告中公布。选手需在指定范围内完成比赛曲目。</li>
+                <li><strong>曲池与难度：</strong>预选、小组赛与决赛的曲池、难度、提交次数将在报名公告中公布。选手需在指定范围内完成比赛曲目。</li>
+                <li><strong>小组赛形式：</strong>晋级选手按组委会公布的分组进行比赛。分组方式、每组人数、对阵与晋级名额待公布。</li>
                 <li><strong>成绩提交：</strong>提交完整录屏，画面需包含选曲界面、游玩过程与结算界面。是否接受截图作为辅助材料、文件命名与提交入口待公布。</li>
                 <li><strong>成绩判定：</strong>以游戏内结算成绩为准。出现并列时，依次按组委会公布的规则处理（如准确率、最大连击或重赛），具体细则待公布。</li>
                 <li><strong>决赛形式：</strong>决赛采用直播对抗，裁判指定曲目或按选曲流程进行。BO 赛制、选曲与禁用规则待公布。</li>
@@ -98,13 +100,14 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
             <section class="rule-section" id="phira">
               <div class="rule-head">
                 <span class="rule-no">03</span>
-                <h2 class="rule-title">Phira 项目规则</h2>
-                <span class="rule-en">Phira</span>
+                <h2 class="rule-title">Phira 项目规则（决赛）</h2>
+                <span class="rule-en">Phira / Final</span>
               </div>
               <ol class="rule-list">
+                <li><strong>加入赛段：</strong>Phira 仅在决赛阶段加入，不设预选与小组赛。参赛资格、与 Phigros 的计分关系及排名方式待公布。</li>
                 <li><strong>客户端与版本：</strong>仅限组委会指定的官方版本或允许的客户端版本。禁止修改客户端、注入插件或使用任何影响判定与成绩的工具。</li>
                 <li><strong>谱面限制：</strong>仅限组委会指定的谱池。禁止自制、修改、替换或重新上传谱面；禁止使用改谱、换皮或隐藏信息的版本。</li>
-                <li><strong>成绩提交：</strong>提交完整录屏，画面需清晰显示谱面名称、难度、游玩过程与结算信息。提交次数与截止时间待公布。</li>
+                <li><strong>成绩提交：</strong>决赛中按要求提交完整录屏，画面需清晰显示谱面名称、难度、游玩过程与结算信息。提交次数与截止时间待公布。</li>
                 <li><strong>成绩判定：</strong>以游戏内结算为准。若发现谱面版本不一致、成绩异常或录屏不完整，裁判组有权要求补交原始文件或判定成绩无效。</li>
                 <li><strong>决赛形式：</strong>决赛采用直播对抗，包含指定谱面与选曲 / 禁用流程。BO 赛制与具体流程待公布。</li>
                 <li><strong>平台限制：</strong>允许使用的平台与设备类型待公布。默认要求使用官方发布的稳定版本，测试版或修改版需提前申请。</li>
@@ -162,7 +165,7 @@ const description = "猫二杯比赛规则草案：通用规则、Phigros 与 Ph
                 <li>本站与 Phigros、Phira 官方无隶属关系。相关游戏名称、商标、谱面与素材版权归各自权利人所有。</li>
                 <li>参赛者的报名信息仅用于赛事组织与联系，不会用于商业用途。直播与录播中可能展示选手昵称与游戏画面。</li>
                 <li>报名即视为已阅读并同意本规则（最终版）。如对规则有疑问，可在报名开启后通过选手群联系组委会。</li>
-                <li><strong>版本记录：</strong>v0.1 / 2026.11 / 初稿。后续版本将补充曲池、赛制、晋级名额、奖品与具体时间。</li>
+                <li><strong>版本记录：</strong>v0.1 / 2026.11 / 初稿。后续版本将补充曲池、小组赛分组、晋级名额、Phira 决赛计分方式、奖品与具体时间。</li>
               </ul>
               <div class="notice rule-note">
                 <span class="notice-mark">CONTACT</span>

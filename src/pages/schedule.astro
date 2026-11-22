@@ -4,7 +4,7 @@ import { u } from '../lib/base';
 import { formatRows, prizes, timeline } from '../data/schedule';
 
 const title = "赛程与奖项｜猫二杯 · STRIVE \"2\" PURRFFECT";
-const description = "猫二杯赛事时间线、赛制与奖项设置。目前处于筹备阶段，具体日期、曲池、晋级名额与奖品将在报名开启前公布。";
+const description = "猫二杯赛程与奖项：比赛分预选、小组赛、决赛三个赛段。预选与小组赛仅设 Phigros，决赛加入 Phira。具体日期、晋级名额与奖品待公布。";
 ---
 
 <BaseLayout title={title} description={description} path="/schedule/">
@@ -19,7 +19,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
         </nav>
         <p class="eyebrow">Schedule &amp; Prizes / 赛程与奖项</p>
         <h1 class="page-title">赛程与奖项</h1>
-        <p class="page-intro">目前处于筹备阶段。以下为拟定流程，具体日期、曲池、晋级名额与奖品将在报名开启前公布。请以最终公告为准。</p>
+        <p class="page-intro">比赛分为预选、小组赛、决赛三个赛段：预选与小组赛仅设 Phigros，决赛加入 Phira。具体日期、曲池、晋级名额与奖品将在报名开启前公布，请以最终公告为准。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Status / 状态</dt>
@@ -31,7 +31,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
           </div>
           <div class="page-meta-item">
             <dt>Format / 形式</dt>
-            <dd>线上个人赛</dd>
+            <dd>线上个人赛 · 三赛段</dd>
           </div>
           <div class="page-meta-item">
             <dt>Updated / 更新</dt>
@@ -47,7 +47,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
           <p class="section-label">01 / Timeline</p>
           <div class="section-head-right">
             <h2 class="section-title">赛事时间线</h2>
-            <p class="section-lead">从报名到结果公布，一共四个阶段。所有时间目前均为「待公布」，我们不想用一个假日期让你空等。</p>
+            <p class="section-lead">比赛本身分为预选、小组赛、决赛三个赛段；报名与结果公布是赛段之外的流程节点。所有时间目前均为「待公布」，我们不想用一个假日期让你空等。</p>
           </div>
         </div>
 
@@ -81,7 +81,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
           <p class="section-label">02 / Format</p>
           <div class="section-head-right">
             <h2 class="section-title">赛制说明</h2>
-            <p class="section-lead">两个项目分别排名、分别晋级。以下为框架，具体规则以规则页与最终规则书为准。</p>
+            <p class="section-lead">预选与小组赛仅设 Phigros，决赛加入 Phira。Phira 在决赛中的计分方式与排名规则待公布；以下为赛段框架，具体规则以规则页与最终规则书为准。</p>
           </div>
         </div>
 
@@ -89,19 +89,19 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
           <table class="format-table">
             <thead>
               <tr>
+                <th scope="col">赛段</th>
                 <th scope="col">项目</th>
-                <th scope="col">预选</th>
-                <th scope="col">决赛</th>
-                <th scope="col">晋级名额</th>
+                <th scope="col">比赛形式</th>
+                <th scope="col">晋级 / 结果</th>
               </tr>
             </thead>
             <tbody>
               {formatRows.map((row) => (
                 <tr>
+                  <td>{row.stage}</td>
                   <td>{row.project}</td>
-                  <td>{row.qualifier[0]}<br />{row.qualifier[1]}</td>
-                  <td>{row.final[0]}<br />{row.final[1]}</td>
-                  <td>{row.slots}</td>
+                  <td>{row.format[0]}<br />{row.format[1]}</td>
+                  <td>{row.result}</td>
                 </tr>
               ))}
             </tbody>
@@ -114,7 +114,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
             <h3 class="section-title" style="margin-top: 18px; font-size: clamp(1.5rem, 2.5vw, 2.2rem);">比赛版本与曲池</h3>
           </div>
           <div class="prose reveal">
-            <p>比赛使用的游戏版本、曲目难度、曲池数量与提交次数，将在报名开启时随规则书一并公布。我们希望在保证公平的前提下，给参赛者留出足够的准备时间。</p>
+            <p>比赛使用的游戏版本、曲目难度、曲池数量与提交次数，将在报名开启时随规则书一并公布。预选与小组赛使用 Phigros 曲池；决赛另含 Phira 谱池，具体范围待公布。我们希望在保证公平的前提下，给参赛者留出足够的准备时间。</p>
             <p>曲池会尽量兼顾不同水平的玩家，也会留一两首「硬骨头」。如果你有特别想看到的曲目，欢迎在报名开启后通过选手群告诉我们。</p>
             <p><a class="arrow-link" href={u('/rules/')}>查看比赛规则草案 <span>↗</span></a></p>
           </div>
@@ -159,7 +159,7 @@ const description = "猫二杯赛事时间线、赛制与奖项设置。目前�
           <div class="end-cta-copy">
             <p class="eyebrow">Next / 下一步</p>
             <h2 class="section-title">规则写清楚了，才敢请你来。</h2>
-            <p class="section-lead">比赛规则目前为草案版本，涵盖通用规则、两个项目的细则、公平竞技与申诉流程。</p>
+            <p class="section-lead">比赛规则目前为草案版本，涵盖通用规则、Phigros 三个赛段的细则、Phira 决赛细则、公平竞技与申诉流程。</p>
           </div>
           <div class="end-cta-actions">
             <a class="btn btn--primary" href={u('/rules/')}>查看比赛规则 <span class="btn-arrow">↗</span></a>
