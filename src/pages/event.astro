@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
 
 const title = "赛事介绍｜猫二杯 · STRIVE \"2\" PURRFFECT";
-const description = "了解猫二杯的赛事理念、比赛项目与参赛资格。比赛分预选、小组赛、决赛三个赛段，预选与小组赛仅设 Phigros，决赛加入 Phira。";
+const description = "了解猫二杯的赛事理念与参赛资格。比赛分预选、小组赛、决赛三个赛段，预选与小组赛仅设 Phigros，决赛加入 Phira。";
 ---
 
 <BaseLayout title={title} description={description} path="/event/">
@@ -21,8 +21,8 @@ const description = "了解猫二杯的赛事理念、比赛项目与参赛资�
         <p class="page-intro">猫二杯（STRIVE &quot;2&quot; PURRFFECT）是由玩家自发组织的校园民间音游比赛。我们想把「认真打歌」这件事，变成一次可以被看见、被记录、被一起欢呼的经历。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
-            <dt>Projects / 项目</dt>
-            <dd>Phigros / Phira（决赛加入）</dd>
+            <dt>Stages / 赛段</dt>
+            <dd>预选 / 小组赛 / 决赛</dd>
           </div>
           <div class="page-meta-item">
             <dt>Format / 形式</dt>
@@ -67,57 +67,10 @@ const description = "了解猫二杯的赛事理念、比赛项目与参赛资�
       </div>
     </section>
 
-    <section class="section section--alt section--line" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">02 / Projects</p>
-          <div class="section-head-right">
-            <h2 class="section-title"><span class="display-en">Phigros &amp; Phira</span></h2>
-            <p class="section-lead">比赛分预选、小组赛、决赛三个赛段。预选与小组赛仅设 Phigros，Phira 在决赛加入；两个项目如何计分与排名待公布。</p>
-          </div>
-        </div>
-
-        <article class="project-detail reveal">
-          <div class="project-detail-head">
-            <h3 class="project-detail-name">Phigros</h3>
-            <span class="project-detail-no">Project 01 / Mobile</span>
-          </div>
-          <p class="project-detail-desc">Phigros 项目贯穿预选、小组赛与决赛。预选与小组赛以指定曲池成绩晋级，决赛采用直播对抗。具体难度、曲目数量与晋级名额将在报名公告中公布。</p>
-          <dl class="spec-list">
-            <dt>平台</dt><dd>iOS / Android</dd>
-            <dt>形式</dt><dd><strong>单人线上赛</strong> · 预选 + 小组赛 + 决赛</dd>
-            <dt>预选</dt><dd>指定曲池 · 提交完整成绩录屏</dd>
-            <dt>小组赛</dt><dd>分组比赛 · 具体形式待公布</dd>
-            <dt>决赛</dt><dd>直播对抗 · BO 与选曲流程待公布</dd>
-            <dt>设备</dt><dd>自备手机或平板，允许手元画面</dd>
-            <dt>录制</dt><dd>需包含选曲、游玩过程与结算画面</dd>
-          </dl>
-          <p style="margin-top: 24px;"><a class="arrow-link" href={u('/rules/#phigros')}>Phigros 项目规则 <span>↗</span></a></p>
-        </article>
-
-        <article class="project-detail reveal" id="phira">
-          <div class="project-detail-head">
-            <h3 class="project-detail-name">Phira</h3>
-            <span class="project-detail-no">Project 02 / Final Stage</span>
-          </div>
-          <p class="project-detail-desc">Phira 项目仅在决赛阶段加入，围绕社区谱面展开。具体参赛方式、计分与排名规则待公布。禁止修改谱面、客户端，或使用任何辅助工具。</p>
-          <dl class="spec-list">
-            <dt>平台</dt><dd>多平台，具体可用版本待公布</dd>
-            <dt>加入赛段</dt><dd><strong>仅决赛</strong> · 不设预选与小组赛</dd>
-            <dt>计分</dt><dd>与 Phigros 的计分关系待公布</dd>
-            <dt>决赛</dt><dd>直播对抗 · 选曲 / Ban 流程待公布</dd>
-            <dt>谱面</dt><dd>仅限组委会指定谱面，禁止自制或改谱</dd>
-            <dt>录制</dt><dd>需显示谱面信息、游玩过程与结算</dd>
-          </dl>
-          <p style="margin-top: 24px;"><a class="arrow-link" href={u('/rules/#phira')}>Phira 项目规则 <span>↗</span></a></p>
-        </article>
-      </div>
-    </section>
-
     <section class="section section--line" id="eligibility">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">03 / Who</p>
+          <p class="section-label">02 / Who</p>
           <div class="section-head-right">
             <h2 class="section-title">谁可以参加？</h2>
             <p class="section-lead">如果你有一台能打歌的设备，和一点认真对待比赛的心情，就足够了。</p>
@@ -179,7 +132,7 @@ const description = "了解猫二杯的赛事理念、比赛项目与参赛资�
     <section class="section section--alt section--line" id="principles">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">04 / Spirit</p>
+          <p class="section-label">03 / Spirit</p>
           <div class="section-head-right">
             <h2 class="section-title">我们在意的事</h2>
             <p class="section-lead">比赛会结束，但一起打歌的记忆不会。以下三件事，比名次更重要。</p>
@@ -209,7 +162,7 @@ const description = "了解猫二杯的赛事理念、比赛项目与参赛资�
     <section class="section section--line" id="key-visual">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">05 / Key Visual</p>
+          <p class="section-label">04 / Key Visual</p>
           <div class="section-head-right">
             <h2 class="section-title">关于那张海报</h2>
             <p class="section-lead">深灰网格、三角标记、被红笔划掉的「火热」。筹备期的自我吐槽，也是这个网站的开始。</p>

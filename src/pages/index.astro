@@ -172,68 +172,11 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       </div>
     </section>
 
-    <!-- Projects -->
-    <section class="section section--line" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">02 / Projects</p>
-          <div class="section-head-right">
-            <h2 class="section-title">两个项目，<br>同一种执着。</h2>
-            <p class="section-lead">Phigros 与 Phira，两条不同的读谱路径，同一个目标：在正确的时机，按下正确的键。Phigros 贯穿三个赛段，Phira 在决赛加入。</p>
-          </div>
-        </div>
-
-        <div class="games-grid">
-          <a class="game-card game-card--phigros reveal" href={u('/rules/#phigros')}>
-            <div class="game-card-top">
-              <span class="game-card-index">Project 01 / Mobile</span>
-              <span class="tag">单人赛</span>
-            </div>
-            <img class="game-card-watermark" src={u('/assets/img/logo-black.png')} alt="" width="729" height="638" loading="lazy" aria-hidden="true">
-            <div class="game-card-body">
-              <h3 class="game-card-name">Phigros</h3>
-              <p class="game-card-meta">iOS · Android / 指定曲池 / 线上</p>
-              <p class="game-card-desc">在判定线与音符之间寻找属于自己的节奏。预选与小组赛以指定曲目成绩晋级，决赛采用直播对抗。设备不限，但每一次击打都要经得起回放。</p>
-            </div>
-            <div class="game-card-footer">
-              <div class="game-card-tags">
-                <span>指定曲池</span><span>·</span><span>成绩提交</span><span>·</span><span>直播决赛</span>
-              </div>
-              <span class="game-card-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M5 3h8v8"/></svg>
-              </span>
-            </div>
-          </a>
-
-          <a class="game-card game-card--phira reveal" href={u('/rules/#phira')} style="--delay: .08s">
-            <div class="game-card-top">
-              <span class="game-card-index">Project 02 / Final Stage</span>
-              <span class="tag">决赛加入</span>
-            </div>
-            <img class="game-card-watermark" src={u('/assets/img/logo-halftone-white.png')} alt="" width="862" height="754" loading="lazy" aria-hidden="true">
-            <div class="game-card-body">
-              <h3 class="game-card-name">Phira</h3>
-              <p class="game-card-meta">多平台 / 指定谱池 / 仅决赛</p>
-              <p class="game-card-desc">社区谱面的无限可能。Phira 在决赛阶段加入，围绕指定谱面展开，考验的不只是准度，还有读谱、稳定性和临场判断。禁止修改谱面，也禁止小看任何一张自制谱。</p>
-            </div>
-            <div class="game-card-footer">
-              <div class="game-card-tags">
-                <span>社区谱面</span><span>·</span><span>指定谱池</span><span>·</span><span>决赛加入</span>
-              </div>
-              <span class="game-card-arrow" aria-hidden="true">
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 13 13 3M5 3h8v8"/></svg>
-              </span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- Format -->
     <section class="section section--line" id="format">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">03 / Format</p>
+          <p class="section-label">02 / Format</p>
           <div class="section-head-right">
             <h2 class="section-title">三个赛段，<br>一步一步。</h2>
             <p class="section-lead">线上进行，个人参赛。预选与小组赛仅设 Phigros，决赛加入 Phira；具体日期、曲池与晋级名额将在报名开启时一并公布。</p>
@@ -276,37 +219,18 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       <div class="container">
         <div class="news-layout">
           <div class="news-intro reveal">
-            <p class="section-label">04 / Bulletin</p>
+            <p class="section-label">03 / Bulletin</p>
             <h2 class="news-intro-title">最新公告</h2>
             <p>赛事正在筹备中。报名开放、曲池公布、规则更新，都会第一时间出现在这里。</p>
             <a class="btn btn--ghost btn--small" href={u('/register/')} style="margin-top: 24px;">报名信息 <span class="btn-arrow">↗</span></a>
           </div>
 
           <div class="news-list">
-            <article class="news-item reveal">
-              <p class="news-date">2026.11</p>
-              <div>
-                <h3 class="news-title">猫二杯官方网站上线</h3>
-                <p class="news-desc">赛事主页、项目介绍与规则框架已经就位，后续信息将在这里陆续更新。</p>
-              </div>
-              <span class="tag">公告</span>
-            </article>
-            <article class="news-item reveal">
-              <p class="news-date">TBA</p>
-              <div>
-                <h3 class="news-title">报名通道即将开启</h3>
-                <p class="news-desc">报名时间、比赛曲池与最终规则正在确认中。请先不要急着练手速，先关注公告。</p>
-              </div>
-              <span class="tag tag--red">报名</span>
-            </article>
-            <article class="news-item reveal">
-              <p class="news-date">TBA</p>
-              <div>
-                <h3 class="news-title">赛事志愿者招募</h3>
-                <p class="news-desc">裁判、解说与视觉协助岗位将在近期开放。如果你想一起把比赛办起来，欢迎关注后续公告。</p>
-              </div>
-              <span class="tag">招募</span>
-            </article>
+            <div class="news-empty reveal">
+              <p class="news-empty-title">暂无公告</p>
+              <p class="news-empty-desc">报名开放、曲池公布与规则更新将在这里发布。现在还没有需要你知道的新消息。</p>
+              <span class="tag">筹备中</span>
+            </div>
           </div>
         </div>
       </div>
