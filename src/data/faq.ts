@@ -30,7 +30,7 @@ export const faqGroups: FaqGroup[] = [
         ],
       },
       {
-        q: '「STRIVE "2" PURRFFECT」是什么意思？',
+        q: '「STRIVE "2" PURRFECT」是什么意思？',
         body: [
           '「猫二杯」是中文名。英文名里的「2」读作 to，「PURR」是猫的呼噜声，合起来就是「strive to perfect」——努力接近完美。',
           '这是一个不太好笑的谐音梗，但我们很喜欢。你也可以直接叫它「猫二杯」。',

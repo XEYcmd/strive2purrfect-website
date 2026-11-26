@@ -12,7 +12,7 @@ export interface FooterLink {
 
 export const site = {
   name: '猫二杯',
-  en: 'STRIVE "2" PURRFFECT',
+  en: 'STRIVE "2" PURRFECT',
   tagline: '校园民间音游比赛 · Phigros × Phira',
   nav: [
     { href: '/', label: '首页', index: '01' },

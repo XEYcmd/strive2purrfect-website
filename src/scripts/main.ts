@@ -1,4 +1,4 @@
-/* 猫二杯 · STRIVE "2" PURRFFECT — interactions */
+/* 猫二杯 · STRIVE "2" PURRFECT — interactions */
 (() => {
   const doc = document;
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
