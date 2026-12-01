@@ -15,19 +15,32 @@
   /* ---------- Mobile navigation ---------- */
   const navToggle = doc.querySelector<HTMLButtonElement>('.nav-toggle');
   const siteNav = doc.querySelector<HTMLElement>('#site-nav');
+  const mobileNav = window.matchMedia('(max-width: 980px)');
+
+  function syncNavInert(): void {
+    if (!siteNav) return;
+    siteNav.inert = mobileNav.matches && !doc.body.classList.contains('nav-open');
+  }
 
   function setNav(open: boolean): void {
     if (!navToggle || !siteNav) return;
     doc.body.classList.toggle('nav-open', open);
     navToggle.setAttribute('aria-expanded', String(open));
     navToggle.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+    syncNavInert();
     if (open) {
       const first = siteNav.querySelector<HTMLAnchorElement>('a');
-      if (first) first.focus({ preventScroll: true });
+      if (first) {
+        window.requestAnimationFrame(() => {
+          if (doc.body.classList.contains('nav-open')) first.focus({ preventScroll: true });
+        });
+      }
     }
   }
 
   if (navToggle && siteNav) {
+    syncNavInert();
+
     navToggle.addEventListener('click', () => {
       setNav(!doc.body.classList.contains('nav-open'));
     });
@@ -44,8 +57,8 @@
       }
     });
 
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 980) setNav(false);
+    mobileNav.addEventListener('change', () => {
+      setNav(false);
     });
   }
 
