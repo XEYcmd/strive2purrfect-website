@@ -646,8 +646,10 @@
     });
   }
 
-  /* ---------- Rules table of contents ---------- */
-  const tocLinks = doc.querySelectorAll<HTMLAnchorElement>(".toc a[href^='#']");
+  /* ---------- Page table of contents ---------- */
+  const tocLinks = doc.querySelectorAll<HTMLAnchorElement>(
+    ".toc a[href^='#'], .page-toc a[href^='#']"
+  );
   if (tocLinks.length && 'IntersectionObserver' in window) {
     const sections: Array<{ link: HTMLAnchorElement; section: HTMLElement }> = [];
     tocLinks.forEach((link) => {

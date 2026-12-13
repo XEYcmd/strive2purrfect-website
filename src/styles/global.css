@@ -3189,6 +3189,85 @@ body.nav-open .nav-toggle span:nth-child(2) {
   color: var(--blue-bright);
 }
 
+/* ---------- Sticky page directory ---------- */
+
+.page-toc {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 90;
+  border-bottom: 1px solid var(--line);
+  background: rgba(14, 15, 18, 0.9);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+.page-toc-inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  min-height: 56px;
+}
+
+.page-toc-title {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+
+.page-toc-links {
+  display: flex;
+  gap: clamp(18px, 2.6vw, 34px);
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.page-toc-links::-webkit-scrollbar {
+  display: none;
+}
+
+.page-toc-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -1px;
+  padding: 18px 0 17px;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+  transition: color 0.25s, border-color 0.25s;
+}
+
+.page-toc-links a span {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--faint);
+  transition: color 0.25s;
+}
+
+.page-toc-links a:hover,
+.page-toc-links a.is-active {
+  color: var(--fg);
+  border-bottom-color: var(--blue-bright);
+}
+
+.page-toc-links a:hover span,
+.page-toc-links a.is-active span {
+  color: var(--blue-bright);
+}
+
+#timeline,
+#format,
+#prizes {
+  scroll-margin-top: calc(var(--header-h) + 72px);
+}
+
 .rule-section {
   padding-bottom: clamp(48px, 6vw, 76px);
   margin-bottom: clamp(48px, 6vw, 76px);
@@ -4341,6 +4420,24 @@ body.nav-open .nav-toggle span:nth-child(2) {
 @media (max-width: 680px) {
   :root {
     --gutter: 20px;
+  }
+
+  .page-toc-inner {
+    gap: 0;
+    min-height: 50px;
+  }
+
+  .page-toc-title {
+    display: none;
+  }
+
+  .page-toc-links {
+    width: 100%;
+    gap: 24px;
+  }
+
+  .page-toc-links a {
+    padding: 15px 0 14px;
   }
 
   .hero {
