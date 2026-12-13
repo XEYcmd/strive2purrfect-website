@@ -3912,16 +3912,36 @@ body.nav-open .nav-toggle span:nth-child(2) {
   overflow: hidden;
 }
 
-.news-dialog-figure picture {
-  display: block;
-  width: 100%;
-  height: 100%;
+.news-dialog-figure::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, #0a0c11 8%, #151925 18%, #0a0c11 33%);
+  background-size: 220% 100%;
+  animation: news-dialog-loading 1.8s linear infinite;
+}
+
+@keyframes news-dialog-loading {
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -120% 0;
+  }
 }
 
 .news-dialog-figure img {
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.news-dialog-figure img.is-loaded {
+  opacity: 1;
 }
 
 .news-dialog-copy {

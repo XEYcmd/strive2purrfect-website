@@ -429,8 +429,9 @@
   const newsTriggers = doc.querySelectorAll<HTMLButtonElement>('[data-news-open]');
   if (newsDialog && newsTriggers.length && typeof newsDialog.showModal === 'function') {
     const newsImage = newsDialog.querySelector<HTMLImageElement>('[data-news-dialog-image]');
-    const newsImageSource = newsDialog.querySelector<HTMLSourceElement>('[data-news-dialog-source]');
     const newsDate = newsDialog.querySelector<HTMLElement>('[data-news-dialog-date]');
+    newsImage?.addEventListener('load', () => newsImage.classList.add('is-loaded'));
+    newsImage?.addEventListener('error', () => newsImage.classList.add('is-loaded'));
     const newsTag = newsDialog.querySelector<HTMLElement>('[data-news-dialog-tag]');
     const newsTitle = newsDialog.querySelector<HTMLElement>('[data-news-dialog-title]');
     const newsBody = newsDialog.querySelector<HTMLElement>('[data-news-dialog-body]');
@@ -447,14 +448,19 @@
         if (newsTitle) newsTitle.textContent = trigger.dataset.newsTitle || '';
         if (newsDate) newsDate.textContent = trigger.dataset.newsDate || '';
         if (newsTag) newsTag.textContent = trigger.dataset.newsTag || '公告';
-        const webp = trigger.dataset.newsImageWebp || '';
-        if (newsImageSource) {
-          if (webp) newsImageSource.setAttribute('srcset', webp);
-          else newsImageSource.removeAttribute('srcset');
-        }
         if (newsImage) {
-          newsImage.src = trigger.dataset.newsImage || '';
+          // 直接复用卡片上已经加载好的图，避免灯箱再等一张大图，
+          // 也避免切换时短暂显示上一张公告的图。
+          const thumb =
+            trigger.querySelector<HTMLImageElement>('img')?.currentSrc ||
+            trigger.dataset.newsImage ||
+            '';
+          newsImage.classList.remove('is-loaded');
+          newsImage.removeAttribute('srcset');
+          newsImage.removeAttribute('sizes');
+          newsImage.src = thumb;
           newsImage.alt = trigger.dataset.newsAlt || '';
+          if (newsImage.complete) newsImage.classList.add('is-loaded');
         }
         if (newsBody) {
           let paragraphs: string[] = [];
