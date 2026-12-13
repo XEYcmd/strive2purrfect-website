@@ -451,6 +451,24 @@ main:focus {
   gap: 10px;
 }
 
+.contact-email {
+  margin-top: 22px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.contact-email a {
+  color: var(--fg);
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 2px;
+}
+
+.contact-email a:hover {
+  border-color: #fff;
+}
+
 /* ---------- Tags / pills ---------- */
 
 .tag {
@@ -2564,6 +2582,15 @@ body.nav-open .nav-toggle span:nth-child(2) {
   margin-top: 5px;
   font-size: 13px;
   color: var(--fg);
+}
+
+.page-meta-item dd a {
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 1px;
+}
+
+.page-meta-item dd a:hover {
+  border-color: #fff;
 }
 
 .ghost-word {

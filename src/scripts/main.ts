@@ -495,6 +495,19 @@
     const formSubmit = entryForm.querySelector<HTMLButtonElement>('button[type="submit"]');
     const formReady = entryForm.dataset.ready === 'true';
     const ajaxUrl = entryForm.dataset.ajax || '';
+    const qqField = entryForm.querySelector<HTMLInputElement>('input[name="QQ"]');
+    const emailField = entryForm.querySelector<HTMLInputElement>('input[name="邮箱"]');
+    const CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便组委会联系你。';
+
+    const syncContactValidity = (): void => {
+      if (!qqField) return;
+      const missing = !qqField.value.trim() && !emailField?.value.trim();
+      qqField.setCustomValidity(missing ? CONTACT_REQUIRED : '');
+    };
+
+    syncContactValidity();
+    qqField?.addEventListener('input', syncContactValidity);
+    emailField?.addEventListener('input', syncContactValidity);
 
     const setFormStatus = (message: string, state: 'pending' | 'success' | 'error'): void => {
       if (!formStatus) return;
@@ -509,6 +522,7 @@
         setFormStatus('报名邮箱还在确认，暂时不能提交。可以先发邮件联系我们。', 'error');
         return;
       }
+      syncContactValidity();
       if (!entryForm.reportValidity()) return;
 
       const honey = entryForm.querySelector<HTMLInputElement>('input[name="_honey"]');

@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/base';
+import { contactMailto } from '../../lib/mail';
+import { site } from '../../data/site';
+
+const title = '内务组招募｜猫二杯 · STRIVE "2" PURRFECT';
+const description =
+  '猫二杯内务组招募：谱师、曲绘与设计、裁判与赛事执行、直播与剪辑、宣传与外联。沈阳二中在校学生均可报名，联系方式为组委会邮箱。';
+const email = site.registerEmail;
+const mailHref = contactMailto(
+  '猫二杯内务组报名',
+  '你好，我想加入猫二杯内务组。\n\n想做的岗位：\n年级 / 称呼：\n每周大概能投入的时间：\n简单介绍一下自己：\n'
+);
+
+const roles = [
+  {
+    no: '01',
+    title: '谱师',
+    desc: '为决赛曲目写谱。了解 Phigros 或 Phira 的谱面机制，敢把判定线玩出花，也愿意按反馈修改。',
+  },
+  {
+    no: '02',
+    title: '曲绘 / 设计',
+    desc: '画曲绘、做周边、排版宣传图。手绘、平面、动效都可以，能按时交稿比风格更重要。',
+  },
+  {
+    no: '03',
+    title: '裁判 / 赛事执行',
+    desc: '核对成绩、跟进赛程、处理申诉。需要耐心和细心，比赛日能稳定在线。',
+  },
+  {
+    no: '04',
+    title: '直播 / 剪辑',
+    desc: '导播、解说、切片。会 OBS 或剪辑软件更好，不会也可以从场控做起。',
+  },
+  {
+    no: '05',
+    title: '宣传 / 外联',
+    desc: '写公告、发动态、联系赞助或其他社团。擅长表达、愿意主动找人聊就行。',
+  },
+  {
+    no: '06',
+    title: '其他 / 都想试试',
+    desc: '没有列出的技能也可以说。网站、翻译、活动策划、线上场控，能帮上忙的都算。',
+  },
+];
+
+const steps = [
+  {
+    no: 'STEP 01',
+    title: '发邮件',
+    desc: '写清楚想做的岗位、年级或称呼、每周能投入的时间，简单介绍一下自己。',
+  },
+  {
+    no: 'STEP 02',
+    title: '聊一聊',
+    desc: '我们会回信约时间，聊聊你想做什么、能做什么，也回答你的问题。',
+  },
+  {
+    no: 'STEP 03',
+    title: '试做一个小任务',
+    desc: '用一个很小的任务看看合作方式，比如一段谱面、一张图或一次场控。',
+  },
+  {
+    no: 'STEP 04',
+    title: '正式加入',
+    desc: '双方都觉得合适就加入内务组，进入对应的工作群，按赛程分工。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/join/staff/">
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <span class="ghost-word" aria-hidden="true">STAFF</span>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href={u('/')}>Home</a>
+          <span class="sep">/</span>
+          <a href={u('/faq/#join')}>Join</a>
+          <span class="sep">/</span>
+          <span class="current">Staff</span>
+        </nav>
+        <p class="eyebrow">Join / 内务组招募</p>
+        <h1 class="page-title">不打比赛，<br />也能来帮忙。</h1>
+        <p class="page-intro">
+          猫二杯不只需要选手。谱面、曲绘、裁判、直播、宣传，每个环节都要有人做。你不用什么都会，告诉我们你能做什么、每周大概有多少时间，剩下的可以一起学。
+        </p>
+        <dl class="page-meta">
+          <div class="page-meta-item">
+            <dt>Status / 状态</dt>
+            <dd>招募中</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Roles / 岗位</dt>
+            <dd>5 类，可多选</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Commitment / 投入</dt>
+            <dd>每周约 2–4 小时</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Contact / 联系</dt>
+            <dd>{email ? <a href={`mailto:${email}`}>{email}</a> : '待公布'}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="roles">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">01 / Roles</p>
+          <div class="section-head-right">
+            <h2 class="section-title">我们在找这些位置。</h2>
+            <p class="section-lead">可以只选一个，也可以说「都能试试」。没有经验没关系，愿意学、能回消息更重要。</p>
+          </div>
+        </div>
+
+        <div class="eligibility">
+          {roles.map((role) => (
+            <div class="eligibility-item reveal">
+              <span class="eligibility-no">{role.no}</span>
+              <div>
+                <h3>{role.title}</h3>
+                <p>{role.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="notice reveal" style="margin-top: 34px;">
+          <span class="notice-mark">NOTE</span>
+          <p>
+            <strong>没有经验也可以。</strong>比起现成的技能，我们更在意你能不能稳定回消息、愿不愿意把一件事做完。岗位可以一人多选，也可以先从一个小任务开始。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt section--line" id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">02 / How</p>
+          <div class="section-head-right">
+            <h2 class="section-title">加入流程很简单。</h2>
+            <p class="section-lead">不需要准备作品集，也不用一次说清所有事。先发一封邮件，剩下的慢慢聊。</p>
+          </div>
+        </div>
+
+        <div class="entry-steps">
+          {steps.map((step, index) => (
+            <article class="entry-step reveal" style={`--delay: ${index * 0.05}s`}>
+              <p class="entry-step-no">{step.no}</p>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="end-cta reveal">
+          <div class="end-cta-copy">
+            <p class="eyebrow">Contact / 联系方式</p>
+            <h2 class="section-title">想加入，就发邮件。</h2>
+            <p class="section-lead">
+              写清楚想做的岗位、年级或称呼、每周大概能投入的时间，再简单介绍一下自己。我们会回信约一次聊聊。
+            </p>
+            {email ? (
+              <p class="contact-email">Email / <a href={mailHref ?? `mailto:${email}`}>{email}</a></p>
+            ) : (
+              <p class="contact-email">Email / 待公布</p>
+            )}
+          </div>
+          <div class="end-cta-actions">
+            {mailHref ? (
+              <a class="btn btn--primary" href={mailHref}>发邮件给组委会 <span class="btn-arrow">↗</span></a>
+            ) : null}
+            <a class="btn btn--ghost" href={u('/join/sponsor/')}>赞助与合作 <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

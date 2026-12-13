@@ -53,7 +53,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           <p class="section-label">01 / Entry Form</p>
           <div class="section-head-right">
             <h2 class="section-title">把名字写上来。</h2>
-            <p class="section-lead">带 <span class="required-mark">*</span> 的是必填项。信息只用于赛事联系，不会拿去做别的事。</p>
+            <p class="section-lead">带 <span class="required-mark">*</span> 的是必填项；QQ 与邮箱至少填一项，方便我们联系你。信息只用于赛事联系，不会拿去做别的事。</p>
           </div>
         </div>
 
@@ -91,23 +91,22 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
               <input type="text" name="年级班级" required placeholder="例如：高二 3 班" />
             </label>
             <label class="field">
-              <span class="field-label">QQ <em>*</em></span>
+              <span class="field-label">QQ</span>
               <input
                 type="text"
                 name="QQ"
-                required
                 inputmode="numeric"
                 pattern="[0-9]{5,12}"
                 minlength="5"
                 maxlength="12"
                 title="请输入 5–12 位数字 QQ 号"
                 autocomplete="off"
-                placeholder="5–12 位数字 QQ 号"
+                placeholder="选填，5–12 位数字"
               />
             </label>
             <label class="field">
               <span class="field-label">邮箱</span>
-              <input type="email" name="邮箱" autocomplete="email" placeholder="没有可不填" />
+              <input type="email" name="邮箱" autocomplete="email" placeholder="选填，没有 QQ 可填邮箱" />
             </label>
             <label class="field">
               <span class="field-label">设备 <em>*</em></span>

@@ -1,4 +1,5 @@
 ---
+import { u } from '../lib/base';
 import { site } from '../data/site';
 
 interface Props {
@@ -17,18 +18,6 @@ const {
   compact = false,
 } = Astro.props;
 
-const email = site.registerEmail;
-const mailto = (subject: string, body: string) =>
-  `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-
-const staffMail = mailto(
-  '猫二杯内务组报名',
-  '你好，我想加入猫二杯内务组。\n\n想做的岗位：\n年级 / 称呼：\n每周大概能投入的时间：\n简单介绍一下自己：\n'
-);
-const sponsorMail = mailto(
-  '猫二杯赞助 / 合作',
-  '你好，我想和猫二杯谈赞助或合作。\n\n可以提供的内容：\n联系方式：\n'
-);
 ---
 
 <section class:list={['section', 'section--line', 'join-section', { 'join-section--compact': compact }]} id={id}>
@@ -57,11 +46,7 @@ const sponsorMail = mailto(
             </li>
           ))}
         </ul>
-        {email ? (
-          <a class="arrow-link" href={staffMail}>发邮件加入 <span>↗</span></a>
-        ) : (
-          <span class="tag">联系方式待公布</span>
-        )}
+        <a class="arrow-link" href={u('/join/staff/')}>了解内务组招募 <span>↗</span></a>
       </article>
 
       <article class="join-card join-card--sponsor reveal" style="--delay: .06s">
@@ -77,11 +62,7 @@ const sponsorMail = mailto(
           <li><span>03</span>宣传资源与跨校合作</li>
         </ul>
         <p class="join-fineprint">所有赞助会公开说明，不换取裁判、赛制或成绩上的特殊待遇。</p>
-        {email ? (
-          <a class="arrow-link" href={sponsorMail}>谈赞助 / 合作 <span>→</span></a>
-        ) : (
-          <span class="tag">联系方式待公布</span>
-        )}
+        <a class="arrow-link" href={u('/join/sponsor/')}>了解赞助与合作 <span>→</span></a>
       </article>
     </div>
   </div>

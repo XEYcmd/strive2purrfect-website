@@ -1,0 +1,229 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/base';
+import { contactMailto } from '../../lib/mail';
+import { site } from '../../data/site';
+
+const title = '赞助与合作｜猫二杯 · STRIVE "2" PURRFECT';
+const description =
+  '猫二杯赞助与合作：欢迎奖品、周边、直播技术、场地、宣传资源或其他支持。所有赞助会公开说明，不换取裁判、赛制或成绩上的特殊待遇。';
+const email = site.registerEmail;
+const mailHref = contactMailto(
+  '猫二杯赞助 / 合作',
+  '你好，我想和猫二杯谈赞助或合作。\n\n可以提供的内容：\n大致数量或预算：\n希望的露出方式：\n联系方式：\n'
+);
+
+const needs = [
+  {
+    no: '01',
+    title: '奖品与纪念周边',
+    desc: '选手奖品、纪念品、周边制作。实物或预算都欢迎，具体形式可以一起商量。',
+  },
+  {
+    no: '02',
+    title: '直播与剪辑支持',
+    desc: '导播、解说、切片，或提供直播软件、设备与技术支持。',
+  },
+  {
+    no: '03',
+    title: '宣传与跨校合作',
+    desc: '转发公告、制作宣传图，或与其他学校社团联合推广。',
+  },
+  {
+    no: '04',
+    title: '场地与设备',
+    desc: '如果后续有线下活动，场地、音响、投影、拍摄设备都很有用。',
+  },
+  {
+    no: '05',
+    title: '资金支持',
+    desc: '用于奖品、周边与网站维护。收支会公开说明，不会进个人口袋。',
+  },
+  {
+    no: '06',
+    title: '其他资源',
+    desc: '服务、渠道、技术、设计……任何能帮比赛办得更好的东西都可以聊。',
+  },
+];
+
+const steps = [
+  {
+    no: 'STEP 01',
+    title: '发邮件',
+    desc: '说明能提供什么、大致数量或预算，以及希望的露出方式。',
+  },
+  {
+    no: 'STEP 02',
+    title: '沟通需求',
+    desc: '我们确认比赛真正需要什么，避免收了用不上，也避免承诺做不到的事。',
+  },
+  {
+    no: 'STEP 03',
+    title: '确认方案',
+    desc: '写清支持内容、使用方式与公开说明，双方确认后再执行。',
+  },
+  {
+    no: 'STEP 04',
+    title: '落地与致谢',
+    desc: '在公告、网站与比赛现场致谢，赛后同步支持的使用情况。',
+  },
+];
+
+const principles = [
+  {
+    no: '01',
+    title: '公开透明',
+    desc: '所有赞助会公开说明，包括用途与致谢方式。',
+  },
+  {
+    no: '02',
+    title: '不影响公平',
+    desc: '不换取裁判、赛制或成绩上的特殊待遇，比赛规则对所有人一样。',
+  },
+  {
+    no: '03',
+    title: '量力而行',
+    desc: '学生组织预算有限，支持不分大小。能帮上一点，我们就很感谢。',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} path="/join/sponsor/">
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <span class="ghost-word" aria-hidden="true">SPONSOR</span>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href={u('/')}>Home</a>
+          <span class="sep">/</span>
+          <a href={u('/faq/#join')}>Join</a>
+          <span class="sep">/</span>
+          <span class="current">Sponsor</span>
+        </nav>
+        <p class="eyebrow">Join / 赞助与合作</p>
+        <h1 class="page-title">爆点金币，<br />或者爆点资源。</h1>
+        <p class="page-intro">
+          猫二杯是学生自发组织的比赛，预算有限，但想把每个环节都尽量办完整。奖品、周边、设备、直播技术、场地或宣传资源都欢迎。我们不接受影响比赛公平的赞助，所有支持都会公开说明。
+        </p>
+        <dl class="page-meta">
+          <div class="page-meta-item">
+            <dt>Status / 状态</dt>
+            <dd>长期有效</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Needs / 需要</dt>
+            <dd>奖品 / 周边 / 技术 / 场地 / 宣传</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Form / 形式</dt>
+            <dd>赞助或资源支持</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Contact / 联系</dt>
+            <dd>{email ? <a href={`mailto:${email}`}>{email}</a> : '待公布'}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="needs">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">01 / Needs</p>
+          <div class="section-head-right">
+            <h2 class="section-title">比赛需要什么。</h2>
+            <p class="section-lead">不一定要直接给钱。很多东西对比赛来说比预算更缺，也更难买。</p>
+          </div>
+        </div>
+
+        <div class="eligibility">
+          {needs.map((need) => (
+            <div class="eligibility-item reveal">
+              <span class="eligibility-no">{need.no}</span>
+              <div>
+                <h3>{need.title}</h3>
+                <p>{need.desc}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="notice reveal" style="margin-top: 34px;">
+          <span class="notice-mark">NOTE</span>
+          <p>
+            <strong>目前比赛以线上为主。</strong>场地与线下设备的需求视后续安排而定；如果你能提供这类资源，也可以先邮件说明，我们会根据实际计划联系你。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt section--line" id="process">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">02 / Process</p>
+          <div class="section-head-right">
+            <h2 class="section-title">合作怎么开始。</h2>
+            <p class="section-lead">先把能提供的和支持方式说清楚，剩下的我们一起来对。</p>
+          </div>
+        </div>
+
+        <div class="entry-steps">
+          {steps.map((step, index) => (
+            <article class="entry-step reveal" style={`--delay: ${index * 0.05}s`}>
+              <p class="entry-step-no">{step.no}</p>
+              <h3>{step.title}</h3>
+              <p>{step.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="principles">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">03 / Principles</p>
+          <div class="section-head-right">
+            <h2 class="section-title">我们会守住的底线。</h2>
+            <p class="section-lead">赞助能让比赛办得更好，但不能改变比赛本身。</p>
+          </div>
+        </div>
+
+        <div class="principles">
+          {principles.map((principle, index) => (
+            <article class="principle reveal" style={`--delay: ${index * 0.06}s`}>
+              <p class="principle-no">{principle.no}</p>
+              <h3>{principle.title}</h3>
+              <p>{principle.desc}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line" id="contact">
+      <div class="container">
+        <div class="end-cta reveal">
+          <div class="end-cta-copy">
+            <p class="eyebrow">Contact / 联系方式</p>
+            <h2 class="section-title">有资源，就聊聊。</h2>
+            <p class="section-lead">
+              发邮件说明能提供什么、大致数量或预算，以及希望的露出方式。我们会回信确认细节，再决定怎么合作。
+            </p>
+            {email ? (
+              <p class="contact-email">Email / <a href={mailHref ?? `mailto:${email}`}>{email}</a></p>
+            ) : (
+              <p class="contact-email">Email / 待公布</p>
+            )}
+          </div>
+          <div class="end-cta-actions">
+            {mailHref ? (
+              <a class="btn btn--primary" href={mailHref}>发邮件谈合作 <span class="btn-arrow">↗</span></a>
+            ) : null}
+            <a class="btn btn--ghost" href={u('/join/staff/')}>内务组招募 <span class="btn-arrow">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

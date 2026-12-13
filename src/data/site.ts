@@ -113,7 +113,8 @@ export const site = {
   footerJoin: [
     { href: '/register/', label: '报名信息' },
     { href: '/faq/', label: '常见问题' },
-    { href: '/faq/#join', label: '加入我们' },
+    { href: '/join/staff/', label: '内务组招募' },
+    { href: '/join/sponsor/', label: '赞助与合作' },
   ] satisfies FooterLink[],
   footerFollow: [
     { label: 'QQ 群 · 待公布', muted: true },
