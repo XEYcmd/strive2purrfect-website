@@ -1,6 +1,6 @@
 ---
 import { u } from '../lib/base';
-import { site } from '../data/site';
+import { registrationLabel, site } from '../data/site';
 
 interface Props {
   path: string;
@@ -41,7 +41,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path === href)
             <span class="nav-index">{item.index}</span>{item.label}
           </a>
         ))}
-        <span class="nav-mobile-note">校园民间音游比赛 · Phigros × Phira<br />报名通道筹备中</span>
+        <span class="nav-mobile-note">{site.tagline}<br />{registrationLabel}</span>
       </nav>
       <a class="header-entry" href={u('/register/')}>报名 <span class="dot"></span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开菜单">

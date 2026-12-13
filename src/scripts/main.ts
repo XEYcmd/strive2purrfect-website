@@ -62,6 +62,482 @@
     });
   }
 
+  /* ---------- Stage BGM ---------- */
+  interface TrackConfig {
+    title: string;
+    artist: string;
+    src: string;
+  }
+  interface StageConfig {
+    tracks: Record<string, TrackConfig>;
+    labels: Record<string, string>;
+    windows: Array<{ stage: string; start: string | null; end: string | null }>;
+  }
+
+  const audioDock = doc.querySelector<HTMLElement>('[data-audio-dock]');
+  const audioEl = audioDock?.querySelector<HTMLAudioElement>('[data-audio-el]');
+  const audioToggle = audioDock?.querySelector<HTMLButtonElement>('[data-audio-toggle]');
+  const audioStageEl = audioDock?.querySelector<HTMLElement>('[data-audio-stage]');
+  const audioTitleEl = audioDock?.querySelector<HTMLElement>('[data-audio-title]');
+  const audioArtistEl = audioDock?.querySelector<HTMLElement>('[data-audio-artist]');
+  const stageConfigEl = doc.getElementById('stage-config');
+
+  let stageConfig: StageConfig | null = null;
+  try {
+    stageConfig = stageConfigEl?.textContent ? (JSON.parse(stageConfigEl.textContent) as StageConfig) : null;
+  } catch {
+    stageConfig = null;
+  }
+
+  const BGM_KEY = 's2p-bgm';
+  const BGM_TIME_KEY = 's2p-bgm-time';
+  const BGM_TRACK_KEY = 's2p-bgm-track';
+  const BGM_VOLUME = 0.32;
+  const BGM_DUCK_VOLUME = 0.06;
+
+  let bgmStage = 'pre';
+  let bgmPlaying = false;
+  let bgmShouldPlay = true;
+  let bgmDucked = false;
+  let bgmFade: number | null = null;
+  let lastBgmSave = 0;
+
+  function bgmPref(): boolean {
+    try {
+      return window.localStorage.getItem(BGM_KEY) !== 'off';
+    } catch {
+      return true;
+    }
+  }
+
+  function setBgmPref(on: boolean): void {
+    try {
+      window.localStorage.setItem(BGM_KEY, on ? 'on' : 'off');
+    } catch {
+      /* localStorage can be unavailable; playback still works. */
+    }
+  }
+
+  function saveBgmTime(): void {
+    if (!audioEl) return;
+    try {
+      window.sessionStorage.setItem(BGM_TIME_KEY, String(audioEl.currentTime || 0));
+      window.sessionStorage.setItem(BGM_TRACK_KEY, audioEl.currentSrc || audioEl.src);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function resolveStage(now = Date.now()): string {
+    if (!stageConfig) return 'pre';
+    const windows = (stageConfig.windows || [])
+      .filter((item) => item.start)
+      .map((item) => ({
+        stage: item.stage,
+        start: Date.parse(item.start as string),
+        end: item.end ? Date.parse(item.end) : Number.POSITIVE_INFINITY,
+      }))
+      .filter((item) => Number.isFinite(item.start))
+      .sort((a, b) => a.start - b.start);
+
+    for (const item of windows) {
+      if (now >= item.start && now < item.end) return item.stage;
+    }
+    if (windows.length) {
+      const lastEnd = Math.max(...windows.map((item) => item.end));
+      if (Number.isFinite(lastEnd) && now >= lastEnd) return 'after';
+    }
+    return 'pre';
+  }
+
+  function trackFor(stage: string): TrackConfig | null {
+    return stageConfig?.tracks?.[stage] ?? stageConfig?.tracks?.pre ?? null;
+  }
+
+  function updateAudioLabels(): void {
+    const label = stageConfig?.labels?.[bgmStage] ?? '开始前';
+    const track = trackFor(bgmStage);
+    if (audioStageEl) audioStageEl.textContent = label;
+    if (audioTitleEl && track) audioTitleEl.textContent = track.title;
+    if (audioArtistEl && track) audioArtistEl.textContent = track.artist;
+    if (audioToggle) {
+      const action = bgmPlaying ? '暂停' : '播放';
+      audioToggle.setAttribute(
+        'aria-label',
+        track ? `${action}背景音乐：${label} · ${track.title} - ${track.artist}` : `${action}背景音乐`
+      );
+      audioToggle.setAttribute('aria-pressed', String(bgmPlaying));
+    }
+    audioDock?.classList.toggle('is-playing', bgmPlaying);
+  }
+
+  function loadBgmTrack(stage: string, resumeTime = 0): void {
+    if (!audioEl) return;
+    const track = trackFor(stage);
+    if (!track) return;
+    bgmStage = stage;
+    audioEl.src = track.src;
+    audioEl.load();
+    if (resumeTime > 1) {
+      audioEl.addEventListener(
+        'loadedmetadata',
+        () => {
+          try {
+            const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+            audioEl.currentTime = duration ? Math.min(resumeTime, Math.max(0, duration - 1)) : resumeTime;
+          } catch {
+            /* seeking can fail before the file is ready */
+          }
+        },
+        { once: true }
+      );
+    }
+    updateAudioLabels();
+  }
+
+  function fadeBgmVolume(target: number, duration = 400): void {
+    if (!audioEl) return;
+    if (bgmFade) window.cancelAnimationFrame(bgmFade);
+    const start = audioEl.volume;
+    const startedAt = performance.now();
+    const step = (now: number): void => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      audioEl.volume = Math.max(0, Math.min(1, start + (target - start) * progress));
+      if (progress < 1) bgmFade = window.requestAnimationFrame(step);
+      else bgmFade = null;
+    };
+    bgmFade = window.requestAnimationFrame(step);
+  }
+
+  function showPausedUi(): void {
+    audioDock?.classList.remove('is-playing');
+    audioToggle?.setAttribute('aria-pressed', 'false');
+    updateAudioLabels();
+  }
+
+  async function playBgm(): Promise<void> {
+    if (!audioEl) return;
+    bgmShouldPlay = true;
+    try {
+      await audioEl.play();
+      bgmPlaying = true;
+      audioEl.volume = bgmDucked ? BGM_DUCK_VOLUME : BGM_VOLUME;
+      updateAudioLabels();
+      removeBgmUnlock();
+    } catch {
+      bgmPlaying = false;
+      showPausedUi();
+    }
+  }
+
+  function pauseBgm(): void {
+    if (!audioEl) return;
+    bgmShouldPlay = false;
+    bgmPlaying = false;
+    audioEl.pause();
+    setBgmPref(false);
+    showPausedUi();
+  }
+
+  function duckBgm(): void {
+    bgmDucked = true;
+    if (bgmPlaying) fadeBgmVolume(BGM_DUCK_VOLUME, 500);
+  }
+
+  function unduckBgm(): void {
+    bgmDucked = false;
+    if (bgmPlaying) fadeBgmVolume(BGM_VOLUME, 800);
+  }
+
+  let bgmUnlockAttached = false;
+  function attachBgmUnlock(): void {
+    if (bgmUnlockAttached) return;
+    bgmUnlockAttached = true;
+    doc.addEventListener('pointerdown', bgmUnlock);
+    doc.addEventListener('keydown', bgmUnlock);
+  }
+  function removeBgmUnlock(): void {
+    if (!bgmUnlockAttached) return;
+    bgmUnlockAttached = false;
+    doc.removeEventListener('pointerdown', bgmUnlock);
+    doc.removeEventListener('keydown', bgmUnlock);
+  }
+  function bgmUnlock(): void {
+    if (bgmShouldPlay && !bgmPlaying) void playBgm();
+  }
+
+  if (audioDock && audioEl && audioToggle && stageConfig) {
+    audioEl.volume = BGM_VOLUME;
+    bgmStage = resolveStage();
+
+    let resumeTime = 0;
+    try {
+      const savedTrack = window.sessionStorage.getItem(BGM_TRACK_KEY);
+      const savedTime = Number(window.sessionStorage.getItem(BGM_TIME_KEY) || '0');
+      const track = trackFor(bgmStage);
+      if (track && savedTrack === new URL(track.src, window.location.href).href && savedTime > 1) {
+        resumeTime = savedTime;
+      }
+    } catch {
+      /* ignore */
+    }
+
+    loadBgmTrack(bgmStage, resumeTime);
+    bgmShouldPlay = bgmPref();
+
+    audioToggle.addEventListener('click', () => {
+      if (bgmPlaying) {
+        pauseBgm();
+      } else {
+        setBgmPref(true);
+        void playBgm();
+      }
+    });
+
+    audioEl.addEventListener('timeupdate', () => {
+      const now = Date.now();
+      if (now - lastBgmSave < 1200) return;
+      lastBgmSave = now;
+      saveBgmTime();
+    });
+    window.addEventListener('pagehide', saveBgmTime);
+
+    audioEl.addEventListener('error', () => {
+      audioDock.classList.add('is-error');
+      if (audioTitleEl) audioTitleEl.textContent = 'BGM 暂不可用';
+      if (audioArtistEl) audioArtistEl.textContent = '请稍后再试';
+    });
+
+    if (bgmShouldPlay) {
+      void playBgm();
+      attachBgmUnlock();
+    } else {
+      showPausedUi();
+    }
+
+    window.setInterval(() => {
+      const next = resolveStage();
+      if (next === bgmStage) return;
+      const wasPlaying = bgmPlaying;
+      const shouldPlay = wasPlaying && bgmShouldPlay;
+      audioEl.pause();
+      bgmPlaying = false;
+      loadBgmTrack(next);
+      if (shouldPlay) void playBgm();
+      else showPausedUi();
+    }, 60_000);
+  }
+
+  /* ---------- Ambient room tone + announcement dialog ---------- */
+  let ambientCtx: AudioContext | null = null;
+  let ambientMaster: GainNode | null = null;
+  let ambientNodes: AudioScheduledSourceNode[] = [];
+
+  function startAmbient(): void {
+    duckBgm();
+    const Ctx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!Ctx) return;
+    if (!ambientCtx) ambientCtx = new Ctx();
+    const ctx = ambientCtx;
+    void ctx.resume();
+
+    stopAmbient(false);
+    const master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + 1.4);
+    master.connect(ctx.destination);
+    ambientMaster = master;
+
+    const length = Math.floor(ctx.sampleRate * 3);
+    const buffer = ctx.createBuffer(1, length, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < length; i += 1) {
+      const white = Math.random() * 2 - 1;
+      last = (last + 0.02 * white) / 1.02;
+      data[i] = last * 3.2;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+    const lowpass = ctx.createBiquadFilter();
+    lowpass.type = 'lowpass';
+    lowpass.frequency.value = 420;
+    lowpass.Q.value = 0.7;
+    const noiseGain = ctx.createGain();
+    noiseGain.gain.value = 0.5;
+    noise.connect(lowpass).connect(noiseGain).connect(master);
+    noise.start();
+    ambientNodes.push(noise);
+
+    const droneGain = ctx.createGain();
+    droneGain.gain.value = 0.14;
+    droneGain.connect(master);
+    [55, 82.5, 110.01].forEach((frequency, index) => {
+      const osc = ctx.createOscillator();
+      osc.type = index === 2 ? 'triangle' : 'sine';
+      osc.frequency.value = frequency;
+      const gain = ctx.createGain();
+      gain.gain.value = [1, 0.55, 0.16][index];
+      osc.connect(gain).connect(droneGain);
+      osc.start();
+      ambientNodes.push(osc);
+    });
+
+    const lfo = ctx.createOscillator();
+    lfo.frequency.value = 0.06;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 0.18;
+    lfo.connect(lfoGain).connect(noiseGain.gain);
+    lfo.start();
+    ambientNodes.push(lfo);
+  }
+
+  function stopAmbient(restoreBgm = true): void {
+    if (restoreBgm) unduckBgm();
+    if (!ambientCtx || !ambientMaster) return;
+    const ctx = ambientCtx;
+    const master = ambientMaster;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(Math.max(master.gain.value, 0.0001), ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.7);
+    const nodes = ambientNodes;
+    ambientNodes = [];
+    ambientMaster = null;
+    window.setTimeout(() => {
+      nodes.forEach((node) => {
+        try {
+          node.stop();
+        } catch {
+          /* already stopped */
+        }
+      });
+      try {
+        master.disconnect();
+      } catch {
+        /* already disconnected */
+      }
+    }, 800);
+  }
+
+  const newsDialog = doc.getElementById('news-dialog') as HTMLDialogElement | null;
+  const newsTriggers = doc.querySelectorAll<HTMLButtonElement>('[data-news-open]');
+  if (newsDialog && newsTriggers.length && typeof newsDialog.showModal === 'function') {
+    const newsImage = newsDialog.querySelector<HTMLImageElement>('[data-news-dialog-image]');
+    const newsDate = newsDialog.querySelector<HTMLElement>('[data-news-dialog-date]');
+    const newsTag = newsDialog.querySelector<HTMLElement>('[data-news-dialog-tag]');
+    const newsTitle = newsDialog.querySelector<HTMLElement>('[data-news-dialog-title]');
+    const newsBody = newsDialog.querySelector<HTMLElement>('[data-news-dialog-body]');
+    const newsClose = newsDialog.querySelector<HTMLButtonElement>('.dialog-close');
+    let newsReturnFocus: HTMLElement | null = null;
+
+    const closeNews = (): void => {
+      if (newsDialog.open) newsDialog.close();
+    };
+
+    newsTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        newsReturnFocus = trigger;
+        if (newsTitle) newsTitle.textContent = trigger.dataset.newsTitle || '';
+        if (newsDate) newsDate.textContent = trigger.dataset.newsDate || '';
+        if (newsTag) newsTag.textContent = trigger.dataset.newsTag || '公告';
+        if (newsImage) {
+          newsImage.src = trigger.dataset.newsImage || '';
+          newsImage.alt = trigger.dataset.newsAlt || '';
+        }
+        if (newsBody) {
+          let paragraphs: string[] = [];
+          try {
+            paragraphs = JSON.parse(trigger.dataset.newsBody || '[]') as string[];
+          } catch {
+            paragraphs = [];
+          }
+          newsBody.replaceChildren(
+            ...paragraphs.map((text) => {
+              const paragraph = doc.createElement('p');
+              paragraph.textContent = text;
+              return paragraph;
+            })
+          );
+        }
+        if (!newsDialog.open) newsDialog.showModal();
+        doc.body.classList.add('dialog-open');
+        startAmbient();
+      });
+    });
+
+    newsClose?.addEventListener('click', closeNews);
+    newsDialog.addEventListener('click', (event) => {
+      if (event.target === newsDialog) closeNews();
+    });
+    newsDialog.addEventListener('close', () => {
+      doc.body.classList.remove('dialog-open');
+      stopAmbient();
+      newsReturnFocus?.focus();
+    });
+  }
+
+  /* ---------- Registration form ---------- */
+  const entryForm = doc.querySelector<HTMLFormElement>('[data-entry-form]');
+  if (entryForm) {
+    const formStatus = entryForm.querySelector<HTMLElement>('.form-status');
+    const formSubmit = entryForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const formReady = entryForm.dataset.ready === 'true';
+    const ajaxUrl = entryForm.dataset.ajax || '';
+
+    const setFormStatus = (message: string, state: 'pending' | 'success' | 'error'): void => {
+      if (!formStatus) return;
+      formStatus.textContent = message;
+      formStatus.classList.remove('is-pending', 'is-success', 'is-error');
+      formStatus.classList.add(`is-${state}`);
+    };
+
+    entryForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      if (!formReady || !ajaxUrl) {
+        setFormStatus('报名邮箱还在确认，暂时不能提交。可以先发邮件联系我们。', 'error');
+        return;
+      }
+      if (!entryForm.reportValidity()) return;
+
+      const honey = entryForm.querySelector<HTMLInputElement>('input[name="_honey"]');
+      if (honey?.value) {
+        setFormStatus('提交成功。我们已经收到，会尽快联系你。', 'success');
+        entryForm.reset();
+        return;
+      }
+
+      formSubmit?.setAttribute('disabled', '');
+      entryForm.setAttribute('aria-busy', 'true');
+      setFormStatus('正在发送…', 'pending');
+
+      fetch(ajaxUrl, {
+        method: 'POST',
+        body: new FormData(entryForm),
+        headers: { Accept: 'application/json' },
+      })
+        .then(async (response) => {
+          const result = (await response.json().catch(() => null)) as
+            | { success?: string | boolean; message?: string }
+            | null;
+          if (!response.ok || result?.success === 'false' || result?.success === false) {
+            throw new Error(result?.message || '发送失败');
+          }
+          entryForm.reset();
+          setFormStatus('提交成功。我们已经收到，会尽快通过 QQ 或邮箱联系你。', 'success');
+        })
+        .catch(() => {
+          setFormStatus('发送失败。请稍后再试，或直接发邮件给组委会。', 'error');
+        })
+        .finally(() => {
+          entryForm.removeAttribute('aria-busy');
+          formSubmit?.removeAttribute('disabled');
+        });
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
   const reveals = doc.querySelectorAll<HTMLElement>('.reveal');
   if (reveals.length) {
@@ -128,29 +604,6 @@
         }
       });
     });
-  }
-
-  /* ---------- Poster dialog ---------- */
-  const posterTrigger = doc.querySelector<HTMLElement>('[data-poster-open]');
-  const posterDialog = doc.getElementById('poster-dialog') as HTMLDialogElement | null;
-  if (posterTrigger && posterDialog && typeof posterDialog.showModal === 'function') {
-    posterTrigger.addEventListener('click', (event) => {
-      event.preventDefault();
-      posterDialog.showModal();
-      doc.body.classList.add('dialog-open');
-    });
-    posterDialog.addEventListener('close', () => {
-      doc.body.classList.remove('dialog-open');
-    });
-    posterDialog.addEventListener('click', (event) => {
-      if (event.target === posterDialog) posterDialog.close();
-    });
-    const closeBtn = posterDialog.querySelector<HTMLButtonElement>('.dialog-close');
-    if (closeBtn) {
-      closeBtn.addEventListener('click', () => {
-        posterDialog.close();
-      });
-    }
   }
 
   /* ---------- Rules table of contents ---------- */

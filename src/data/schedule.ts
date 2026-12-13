@@ -1,3 +1,5 @@
+import { registrationLabel } from './site';
+
 export interface TimelineItem {
   no: string;
   title: string;
@@ -21,17 +23,18 @@ export interface Prize {
   en: string;
   note: string;
   champion?: boolean;
+  compact?: boolean;
   delay?: string;
 }
 
 export const timeline: TimelineItem[] = [
   {
     no: '01',
-    title: '报名开放',
+    title: '报名表上线',
     en: 'Registration',
-    desc: '填写报名表，提交游戏 ID、联系方式与参赛项目。报名成功后加入选手群，等待赛程安排。',
+    desc: '填写报名表，提交游戏 ID、联系方式与参赛项目。组委会收到后会通过你留下的联系方式联系你。',
     time: '日期 · 待公布',
-    tag: '筹备中',
+    tag: registrationLabel,
     live: true,
   },
   {
@@ -91,31 +94,33 @@ export const formatRows: FormatRow[] = [
 
 export const prizes: Prize[] = [
   {
-    rank: '01',
-    label: '冠军',
-    en: 'Champion',
+    rank: '01–04',
+    label: '第 1–4 名',
+    en: 'Top 4',
     note: '奖品待公布',
     champion: true,
   },
   {
-    rank: '02',
-    label: '亚军',
-    en: 'Runner-up',
+    rank: '05–08',
+    label: '第 5–8 名',
+    en: 'Top 8',
     note: '奖品待公布',
     delay: '.05s',
   },
   {
-    rank: '03',
-    label: '季军',
-    en: 'Second Runner-up',
+    rank: '小组',
+    label: '小组赛奖励',
+    en: 'Group Stage',
     note: '奖品待公布',
+    compact: true,
     delay: '.1s',
   },
   {
-    rank: '04',
-    label: '参与奖',
-    en: 'Participation',
-    note: '完赛纪念 · 待公布',
+    rank: '预选',
+    label: '预选赛奖励',
+    en: 'Qualifier',
+    note: '奖品待公布',
+    compact: true,
     delay: '.15s',
   },
 ];

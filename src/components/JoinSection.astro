@@ -1,0 +1,88 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  id?: string;
+  label?: string;
+  title?: string;
+  lead?: string;
+  compact?: boolean;
+}
+
+const {
+  id = 'join',
+  label = 'Join / 加入我们',
+  title = '一起把猫二杯办起来。',
+  lead = '比赛不只需要选手。缺谱师、曲绘、裁判、直播、宣传，也缺愿意赞助或合作的人。',
+  compact = false,
+} = Astro.props;
+
+const email = site.registerEmail;
+const mailto = (subject: string, body: string) =>
+  `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+const staffMail = mailto(
+  '猫二杯内务组报名',
+  '你好，我想加入猫二杯内务组。\n\n想做的岗位：\n年级 / 称呼：\n每周大概能投入的时间：\n简单介绍一下自己：\n'
+);
+const sponsorMail = mailto(
+  '猫二杯赞助 / 合作',
+  '你好，我想和猫二杯谈赞助或合作。\n\n可以提供的内容：\n联系方式：\n'
+);
+---
+
+<section class:list={['section', 'section--line', 'join-section', { 'join-section--compact': compact }]} id={id}>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">{label}</p>
+      <div class="section-head-right">
+        <h2 class="section-title">{title}</h2>
+        <p class="section-lead">{lead}</p>
+      </div>
+    </div>
+
+    <div class="join-grid">
+      <article class="join-card join-card--team reveal">
+        <div class="join-card-head">
+          <p class="join-kicker">Staff / 内务组</p>
+          <span class="tag tag--red">招募中</span>
+        </div>
+        <h3 class="join-title">缺人，真的缺。</h3>
+        <p class="join-copy">不用全能，也不用随叫随到。告诉我们你能做什么、每周大概有多少时间，剩下的可以一起学。</p>
+        <ul class="join-roles">
+          {site.joinRoles.map((role) => (
+            <li>
+              <span class="join-role-title">{role.title}</span>
+              <span class="join-role-desc">{role.desc}</span>
+            </li>
+          ))}
+        </ul>
+        {email ? (
+          <a class="btn btn--primary" href={staffMail}>发邮件加入 <span class="btn-arrow">↗</span></a>
+        ) : (
+          <span class="tag">联系方式待公布</span>
+        )}
+      </article>
+
+      <article class="join-card join-card--sponsor reveal" style="--delay: .06s">
+        <div class="join-card-head">
+          <p class="join-kicker">Sponsor / 赞助与合作</p>
+          <span class="tag tag--blue">长期有效</span>
+        </div>
+        <h3 class="join-title">爆点金币，<br>或者爆点资源。</h3>
+        <p class="join-copy">奖品、周边、设备、直播技术支持、场地或宣传资源都欢迎。学生组织预算有限，任何形式的帮忙都会用在比赛上。</p>
+        <ul class="join-sponsor-list">
+          <li><span>01</span>奖品与纪念周边</li>
+          <li><span>02</span>直播、剪辑与设备支持</li>
+          <li><span>03</span>宣传资源与跨校合作</li>
+        </ul>
+        <p class="join-fineprint">所有赞助会公开说明，不换取裁判、赛制或成绩上的特殊待遇。</p>
+        {email ? (
+          <a class="btn btn--ghost" href={sponsorMail}>谈赞助 / 合作 <span class="btn-arrow">→</span></a>
+        ) : (
+          <span class="tag">联系方式待公布</span>
+        )}
+      </article>
+    </div>
+  </div>
+</section>

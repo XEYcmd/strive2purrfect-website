@@ -19,11 +19,11 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
         </nav>
         <p class="eyebrow">Schedule &amp; Prizes / 赛程与奖项</p>
         <h1 class="page-title">赛程与奖项</h1>
-        <p class="page-intro">比赛分为预选、小组赛、决赛三个赛段：预选与小组赛仅设 Phigros，决赛加入 Phira。具体日期、曲池、晋级名额与奖品将在报名开启前公布，请以最终公告为准。</p>
+        <p class="page-intro">比赛分为预选、小组赛、决赛三个赛段：预选与小组赛仅设 Phigros，决赛加入 Phira。具体日期、曲池、晋级名额与奖品会在确认后陆续公布，请以最终公告为准。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
-            <dt>Status / 状态</dt>
-            <dd>筹备中</dd>
+            <dt>Projects / 项目</dt>
+            <dd>Phigros / Phira</dd>
           </div>
           <div class="page-meta-item">
             <dt>Version / 版本</dt>
@@ -35,7 +35,7 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
           </div>
           <div class="page-meta-item">
             <dt>Updated / 更新</dt>
-            <dd>2026.11</dd>
+            <dd>2026.12</dd>
           </div>
         </dl>
       </div>
@@ -114,8 +114,8 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
             <h3 class="section-title" style="margin-top: 18px; font-size: clamp(1.5rem, 2.5vw, 2.2rem);">比赛版本与曲池</h3>
           </div>
           <div class="prose reveal">
-            <p>比赛使用的游戏版本、曲目难度、曲池数量与提交次数，将在报名开启时随规则书一并公布。预选与小组赛使用 Phigros 曲池；决赛另含 Phira 谱池，具体范围待公布。我们希望在保证公平的前提下，给参赛者留出足够的准备时间。</p>
-            <p>曲池会尽量兼顾不同水平的玩家，也会留一两首「硬骨头」。如果你有特别想看到的曲目，欢迎在报名开启后通过选手群告诉我们。</p>
+            <p>比赛使用的游戏版本、曲目难度、曲池数量与提交次数，将在规则书发布时一并公布。预选与小组赛使用 Phigros 曲池；决赛另含 Phira 谱池，具体范围待公布。我们希望在保证公平的前提下，给参赛者留出足够的准备时间。</p>
+            <p>曲池会尽量兼顾不同水平的玩家，也会留一两首「硬骨头」。如果你有特别想看到的曲目，欢迎通过公告中的联系方式告诉我们。</p>
             <p><a class="arrow-link" href={u('/rules/')}>查看比赛规则草案 <span>↗</span></a></p>
           </div>
         </div>
@@ -128,7 +128,7 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
           <p class="section-label">03 / Prizes</p>
           <div class="section-head-right">
             <h2 class="section-title">奖项设置</h2>
-            <p class="section-lead">奖品池与纪念品正在筹备中。我们更希望每个人都能带走一点东西，而不只是前三名。</p>
+            <p class="section-lead">奖品与纪念品待公布。我们更希望每个人都能带走一点东西，而不只是前几名。</p>
           </div>
         </div>
 
@@ -138,7 +138,7 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
               class:list={['prize', 'reveal', { 'prize--champion': prize.champion }]}
               style={prize.delay ? `--delay: ${prize.delay}` : undefined}
             >
-              <p class="prize-rank">{prize.rank}</p>
+              <p class:list={['prize-rank', { 'prize-rank--compact': prize.compact }]}>{prize.rank}</p>
               <p class="prize-label">{prize.label}</p>
               <p class="prize-en">{prize.en}</p>
               <p class="prize-note">{prize.note}</p>
@@ -148,7 +148,7 @@ const description = "猫二杯赛程与奖项：比赛分预选、小组赛、�
 
         <div class="notice reveal" style="margin-top: 30px;">
           <span class="notice-mark">SPONSOR</span>
-          <p><strong>欢迎赞助与合作。</strong>如果你愿意为比赛提供奖品、周边或技术支持，欢迎在报名开启后联系组委会（联系方式待公布）。所有赞助会公开说明，不换取裁判或赛制上的特殊待遇。</p>
+          <p><strong>欢迎赞助与合作。</strong>如果你愿意为比赛提供奖品、周边或技术支持，欢迎通过报名页或公告中的联系方式找我们。所有赞助会公开说明，不换取裁判或赛制上的特殊待遇。</p>
         </div>
       </div>
     </section>

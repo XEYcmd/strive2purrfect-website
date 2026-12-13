@@ -1,6 +1,6 @@
 ---
 import { u } from '../lib/base';
-import { site, type FooterLink } from '../data/site';
+import { registrationLabel, site, type FooterLink } from '../data/site';
 
 const columns: Array<{ title: string; links: FooterLink[]; label: string }> = [
   { title: '赛事 / Event', links: site.footerEvent, label: '赛事导航' },
@@ -16,7 +16,7 @@ const columns: Array<{ title: string; links: FooterLink[]; label: string }> = [
         <img class="footer-brand-mark" src={u('/assets/img/logo-white.png')} alt="" width="729" height="638" loading="lazy" />
         <p class="footer-wordmark">猫二杯</p>
         <p class="footer-en">STRIVE &quot;2&quot; PURRFECT</p>
-        <p class="footer-tag">校园民间音游比赛 · Phigros × Phira</p>
+        <p class="footer-tag">{site.tagline}</p>
       </div>
       {columns.map((column) => (
         <div class="footer-col">
@@ -40,10 +40,10 @@ const columns: Array<{ title: string; links: FooterLink[]; label: string }> = [
 
     <div class="footer-bottom">
       <p>{site.copyright}</p>
-      <button class="footer-status" type="button" data-cold-toggle aria-pressed="false" aria-label="赛事状态：火热筹备中，点击切换" title="点一下试试">
+      <p class="footer-stage">
         <span class="status-dot"></span>
-        <span data-status-label>当前状态：火热筹备中</span>
-      </button>
+        {registrationLabel}
+      </p>
       <a class="footer-top-link" href="#top">回到顶部 <span>↑</span></a>
     </div>
 

@@ -1,10 +1,13 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import JoinSection from '../components/JoinSection.astro';
 import { u } from '../lib/base';
 import { faqCount, faqGroups } from '../data/faq';
+import { registrationLabel, site } from '../data/site';
 
 const title = "常见问题｜猫二杯 · STRIVE \"2\" PURRFECT";
-const description = "猫二杯常见问题：参赛资格、报名费用、设备与录屏、成绩提交、直播、申诉与奖品发放。";
+const description = "猫二杯常见问题：参赛资格、报名方式、设备与录屏、成绩提交、直播、申诉与奖品发放。";
+const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
 ---
 
 <BaseLayout title={title} description={description} path="/faq/">
@@ -19,7 +22,7 @@ const description = "猫二杯常见问题：参赛资格、报名费用、设�
         </nav>
         <p class="eyebrow">FAQ / 常见问题</p>
         <h1 class="page-title">你可能想问的。</h1>
-        <p class="page-intro">关于报名、赛制、设备与规则的常见问题。若这里没有答案，欢迎在报名开启后通过选手群联系我们。</p>
+        <p class="page-intro">报名、赛制、设备和规则的问题，能在这里找到答案就先看这里。找不到就发邮件，别自己憋着。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Questions / 问题</dt>
@@ -27,21 +30,21 @@ const description = "猫二杯常见问题：参赛资格、报名费用、设�
           </div>
           <div class="page-meta-item">
             <dt>Updated / 更新</dt>
-            <dd>2026.11</dd>
+            <dd>2026.12</dd>
           </div>
           <div class="page-meta-item">
-            <dt>Status / 状态</dt>
-            <dd>筹备中</dd>
+            <dt>Entry / 报名</dt>
+            <dd>{registrationLabel}</dd>
           </div>
           <div class="page-meta-item">
             <dt>Contact / 联系</dt>
-            <dd>待公布</dd>
+            <dd>{contactMail ? <a href={contactMail}>组委会邮箱</a> : '待公布'}</dd>
           </div>
         </dl>
       </div>
     </section>
 
-    <section class="section">
+    <section class="section" id="questions">
       <div class="container">
         {faqGroups.map((group) => (
           <div class="faq-group reveal">
@@ -73,17 +76,29 @@ const description = "猫二杯常见问题：参赛资格、报名费用、设�
             <p class="eyebrow">Still Have Questions? / 还有问题？</p>
             <span class="tag tag--live">Contact</span>
           </div>
-          <h2 class="entry-status-title" style="font-size: clamp(1.8rem, 3.6vw, 3.4rem);">还有问题？先看看赛程。</h2>
-          <p class="entry-status-copy">组委会联系方式将在报名开启后与选手群一同公布。现在可以先查看赛程与规则，或关注本站后续公告。</p>
+          <h2 class="entry-status-title" style="font-size: clamp(1.8rem, 3.6vw, 3.4rem);">还有问题？直接问。</h2>
+          <p class="entry-status-copy">报名、赞助、加入内务组都可以发邮件。QQ 群与 Bilibili 账号确认后会在公告里公布。</p>
           <div class="entry-status-foot">
-            <p>Contact / 待公布</p>
+            <p>Contact / {contactMail ? '组委会邮箱' : '待公布'}</p>
             <div class="end-cta-actions">
-              <a class="btn btn--primary" href={u('/schedule/')}>查看赛程 <span class="btn-arrow">↗</span></a>
+              {contactMail ? (
+                <a class="btn btn--primary" href={contactMail}>发邮件问我们 <span class="btn-arrow">↗</span></a>
+              ) : (
+                <a class="btn btn--primary" href={u('/schedule/')}>查看赛程 <span class="btn-arrow">↗</span></a>
+              )}
               <a class="btn btn--ghost" href={u('/register/')}>报名信息 <span class="btn-arrow">→</span></a>
             </div>
           </div>
         </div>
       </div>
     </section>
+
+    <JoinSection
+      id="join"
+      label="Join / 加入我们"
+      title="不打比赛，也能来帮忙。"
+      lead="缺谱师、曲绘、裁判、直播、宣传，也缺愿意赞助或合作的人。"
+      compact
+    />
   </main>
 </BaseLayout>

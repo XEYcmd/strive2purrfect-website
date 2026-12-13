@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
 
 const title = "赛事介绍｜猫二杯 · STRIVE \"2\" PURRFECT";
-const description = "了解猫二杯的赛事理念与参赛资格。比赛分预选、小组赛、决赛三个赛段，预选与小组赛仅设 Phigros，决赛加入 Phira。";
+const description = "了解猫二杯的赛事理念与参赛资格。猫二杯是面向沈阳二中音游玩家的民间线上赛事，预计于 2027 年寒假举办，设 Phigros 与 Phira 两个项目。";
 ---
 
 <BaseLayout title={title} description={description} path="/event/">
@@ -17,8 +17,8 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           <span class="current">Event</span>
         </nav>
         <p class="eyebrow">Event / 赛事介绍</p>
-        <h1 class="page-title">一场属于音游玩家的<br>线上聚会。</h1>
-        <p class="page-intro">猫二杯（STRIVE &quot;2&quot; PURRFECT）是由玩家自发组织的校园民间音游比赛。我们想把「认真打歌」这件事，变成一次可以被看见、被记录、被一起欢呼的经历。</p>
+        <h1 class="page-title">一场属于<span class="nowrap">沈阳二中</span><br><span class="nowrap">音游玩家</span>的线上<span class="nowrap">聚会</span>。</h1>
+        <p class="page-intro">猫二杯是面向沈阳二中音游玩家的民间线上赛事，预计于 2027 年寒假期间举办。本次比赛设 Phigros 与 Phira 项目，分为预选、小组赛、决赛三个赛段：预选与小组赛仅进行 Phigros 项目，Phira 项目将在决赛阶段加入。本次赛事还包含原创谱面、原创曲绘及周边等内容，相关信息后续将陆续公开。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Stages / 赛段</dt>
@@ -30,11 +30,11 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           </div>
           <div class="page-meta-item">
             <dt>Players / 对象</dt>
-            <dd>校园 &amp; 社区玩家</dd>
+            <dd>沈阳二中在校学生</dd>
           </div>
           <div class="page-meta-item">
-            <dt>Status / 状态</dt>
-            <dd>筹备中</dd>
+            <dt>Season / 赛季</dt>
+            <dd>2027 寒假 · 预计</dd>
           </div>
         </dl>
       </div>
@@ -45,7 +45,7 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
         <div class="intro-split">
           <div class="intro-sticky reveal">
             <p class="section-label">01 / Why</p>
-            <h2 class="section-title">因为想打歌，<br>也因为想和人<br>一起打歌。</h2>
+            <h2 class="section-title">某天晚上，<br>我们突然想办个<br>雷霆大比赛。</h2>
             <div class="about-signature">
               <img class="sig-mark" src={u('/assets/img/logo-white.png')} alt="" width="729" height="638" loading="lazy">
               <span>猫二杯赛事组 / 2026</span>
@@ -53,13 +53,13 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           </div>
           <div class="intro-body">
             <div class="prose reveal">
-              <p class="lead">猫二杯没有宏大的起源故事。它只是几个音游玩家在群里聊出来的一个念头：不如真的办一场比赛吧。</p>
-              <p>我们见过太多「临时起意」的比赛，也见过太多报名之后就没有下文的群。所以这次想把事情做完整：规则写清楚，赛程排明白，成绩有记录，输了也能心服口服。</p>
-              <p>比赛规模不会很大，但会尽量认真。希望它像一个周末的线下聚会，只不过大家隔着屏幕，用同一首歌见面。你可以为了名次来，也可以只是想找一个认真打歌的理由。</p>
-              <p>如果你是第一次参加比赛，欢迎。如果你已经打过很多场，也欢迎。猫二杯不挑段位，只挑态度。</p>
+              <p class="lead">事情要从一个普通的深夜群聊说起。有人发了一句：「要不咱办个比赛吧。」然后我们就真的开始排赛程、写规则、找谱师、画曲绘了。</p>
+              <p>没有宏大的起源故事，也没有谁一拍桌子批了预算。只有几个学生一边写作业一边回消息，把「随便说说」一点点变成了现在这个网站。</p>
+              <p>比赛不会很大，但会尽量办完整：规则写清楚，成绩有记录，输了也知道输在哪。你可以为了名次来，也可以只是想找个理由，把一首歌认真打一遍。</p>
+              <p>如果你是第一次参赛，欢迎。如果你已经打过很多场，也欢迎。猫二杯不看段位，只看你愿不愿意认真打完。</p>
             </div>
             <div class="quote-block reveal" style="margin-top: 38px; --delay: .08s">
-              <p>我们不是官方，也不打算假装是。猫二杯就是一群玩家，认真办给另一群玩家玩的比赛。</p>
+              <p>我们不是官方，也不打算假装是。猫二杯就是一群学生，认真办给另一群学生玩的比赛。</p>
               <p class="quote-by">猫二杯赛事组 / 2026</p>
             </div>
           </div>
@@ -73,7 +73,7 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           <p class="section-label">02 / Who</p>
           <div class="section-head-right">
             <h2 class="section-title">谁可以参加？</h2>
-            <p class="section-lead">如果你有一台能打歌的设备，和一点认真对待比赛的心情，就足够了。</p>
+            <p class="section-lead">如果你是沈阳二中在校学生，有一台能打歌的设备，和一点认真对待比赛的心情，就足够了。</p>
           </div>
         </div>
 
@@ -81,8 +81,8 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           <div class="eligibility-item reveal">
             <span class="eligibility-no">01</span>
             <div>
-              <h3>校园与社区玩家</h3>
-              <p>不限学校、不限地区，面向所有音游爱好者。只要你愿意遵守规则，就可以来。</p>
+              <h3>沈阳二中在校学生</h3>
+              <p>仅限沈阳二中在校学生，不限年级、班级与段位。报名时请如实填写年级与班级。</p>
             </div>
           </div>
           <div class="eligibility-item reveal">
@@ -159,36 +159,37 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
       </div>
     </section>
 
-    <section class="section section--line" id="key-visual">
+    <section class="section section--line" id="final-song">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">04 / Key Visual</p>
+          <p class="section-label">04 / Final Song</p>
           <div class="section-head-right">
-            <h2 class="section-title">关于那张海报</h2>
-            <p class="section-lead">深灰网格、三角标记、被红笔划掉的「火热」。筹备期的自我吐槽，也是这个网站的开始。</p>
+            <h2 class="section-title">关于决赛谱面</h2>
+            <p class="section-lead">曲目不是原创，曲绘和谱面是。</p>
           </div>
         </div>
 
-        <div class="poster-feature">
-          <a class="poster-frame reveal" href={u('/assets/img/poster.jpg')} data-poster-open aria-label="查看猫二杯主视觉大图">
+        <div class="final-song-feature">
+          <figure class="final-song-frame reveal">
             <picture>
-              <source srcset={u('/assets/img/poster.webp')} type="image/webp">
-              <img src={u('/assets/img/poster.jpg')} alt="猫二杯主视觉：深灰网格背景，白色三角 Logo，猫二杯与 STRIVE &quot;2&quot; PURRFECT 字样，火热筹备中被红笔划掉并标注冰冷。" width="1600" height="1131" loading="lazy">
+              <source srcset={u('/assets/img/final-song-glitch.webp')} type="image/webp">
+              <img src={u('/assets/img/final-song-glitch.jpg')} alt="决赛曲目视觉：深色画面覆盖着噪点、错位色块与绿色信号条，中间隐约是猫二杯的三角 Logo。" width="1600" height="1000" loading="lazy">
             </picture>
-          </a>
-          <div class="poster-copy reveal">
-            <p class="section-label">Official Key Visual / 2026</p>
-            <h3 class="section-title">「火热」是一种愿望，<br>「冰冷」是一种现状。</h3>
+            <figcaption>Signal corrupted / 信号已损坏</figcaption>
+          </figure>
+
+          <div class="final-song-copy reveal">
+            <p class="section-label">Original Chart / 原创谱面</p>
             <div class="prose">
-              <p>海报上的「冰冷」不是摆烂，是筹备期的真实状态：很多细节还在确认，很多东西还没法承诺。我们宁愿先把话说清楚，也不想用一张漂亮的空头支票把你骗进来。</p>
-              <p>等比赛真正开始，我们会把它改回「火热」。如果你在页面角落看到那个可以点的状态按钮，可以提前帮我们切换一下。</p>
+              <p class="lead">本次猫二杯决赛所用曲目并非原创（包括决胜曲目）。在此基础上，决赛曲的曲绘与谱面均为原创制作：曲绘由相关创作者为比赛专门绘制，并计划推出有关周边；谱面则由神秘谱师设计，将在总决赛首次揭晓。相关制作信息也将随内容公开。</p>
+              <p>考虑到制作时间与实际条件有限，相关内容仍在调整完善，最终呈现可能与预期有所差距。相关人员正尽力完成各项工作，具体以正式公布为准，敬请期待总决赛揭晓。</p>
             </div>
-            <div class="poster-meta">
-              <span class="tag">2026</span>
-              <span class="tag">猫二杯</span>
-              <span class="tag">Phigros · Phira</span>
-              <span class="tag tag--red">筹备中</span>
+            <div class="final-song-tags">
+              <span class="tag">Original Artwork / 原创曲绘</span>
+              <span class="tag">Mystery Charter / 神秘谱师</span>
+              <span class="tag tag--red">Final Only / 仅决赛</span>
             </div>
+            <p class="final-song-note">更多制作信息会随公告公开。先别猜谱师是谁，猜对了他也不会承认。</p>
           </div>
         </div>
       </div>
@@ -200,7 +201,7 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
           <div class="end-cta-copy">
             <p class="eyebrow">Next / 下一步</p>
             <h2 class="section-title">接下来，看看赛程。</h2>
-            <p class="section-lead">时间线、赛制与奖项设置都在赛程页。报名开启前，可以先熟悉一下流程。</p>
+            <p class="section-lead">时间线、赛制与奖项设置都在赛程页。报名期间，可以先熟悉一下流程。</p>
           </div>
           <div class="end-cta-actions">
             <a class="btn btn--primary" href={u('/schedule/')}>赛程与奖项 <span class="btn-arrow">↗</span></a>
@@ -210,11 +211,4 @@ const description = "了解猫二杯的赛事理念与参赛资格。比赛分�
       </div>
     </section>
   </main>
-
-  <dialog class="poster-dialog" id="poster-dialog" aria-label="猫二杯主视觉">
-    <div class="poster-dialog-inner">
-      <button class="dialog-close" type="button" aria-label="关闭大图">✕</button>
-      <img src={u('/assets/img/poster.jpg')} alt="猫二杯主视觉大图" width="1600" height="1131">
-    </div>
-  </dialog>
 </BaseLayout>
