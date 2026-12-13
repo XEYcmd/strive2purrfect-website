@@ -58,7 +58,7 @@ const sponsorMail = mailto(
           ))}
         </ul>
         {email ? (
-          <a class="btn btn--primary" href={staffMail}>发邮件加入 <span class="btn-arrow">↗</span></a>
+          <a class="arrow-link" href={staffMail}>发邮件加入 <span>↗</span></a>
         ) : (
           <span class="tag">联系方式待公布</span>
         )}
@@ -73,12 +73,12 @@ const sponsorMail = mailto(
         <p class="join-copy">奖品、周边、设备、直播技术支持、场地或宣传资源都欢迎。学生组织预算有限，任何形式的帮忙都会用在比赛上。</p>
         <ul class="join-sponsor-list">
           <li><span>01</span>奖品与纪念周边</li>
-          <li><span>02</span>直播、剪辑与设备支持</li>
+          <li><span>02</span>直播、剪辑</li>
           <li><span>03</span>宣传资源与跨校合作</li>
         </ul>
         <p class="join-fineprint">所有赞助会公开说明，不换取裁判、赛制或成绩上的特殊待遇。</p>
         {email ? (
-          <a class="btn btn--ghost" href={sponsorMail}>谈赞助 / 合作 <span class="btn-arrow">→</span></a>
+          <a class="arrow-link" href={sponsorMail}>谈赞助 / 合作 <span>→</span></a>
         ) : (
           <span class="tag">联系方式待公布</span>
         )}
