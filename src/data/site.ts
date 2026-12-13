@@ -22,27 +22,27 @@ export const tracks: Record<StageKey, Track> = {
   pre: {
     title: 'Pets',
     artist: 'deadmau5',
-    src: '/assets/audio/pets.mp3',
+    src: '/assets/audio/pets-96.mp3',
   },
   qualifier: {
     title: 'The Veldt (8 Minute Edit)',
     artist: 'deadmau5 / Chris James',
-    src: '/assets/audio/the-veldt.mp3',
+    src: '/assets/audio/the-veldt-96.mp3',
   },
   group: {
     title: 'F1055',
     artist: 'Silentroom',
-    src: '/assets/audio/f1055.mp3',
+    src: '/assets/audio/f1055-96.mp3',
   },
   final: {
     title: '靛蓝色躁动',
     artist: '铁痕电台-MSR / Nhato',
-    src: '/assets/audio/indigo-riot.mp3',
+    src: '/assets/audio/indigo-riot-96.mp3',
   },
   after: {
     title: 'message within the rift (Arcien remix)',
     artist: 'Akira Complex / kors k',
-    src: '/assets/audio/message-within-the-rift.mp3',
+    src: '/assets/audio/message-within-the-rift-96.mp3',
   },
 };
 
