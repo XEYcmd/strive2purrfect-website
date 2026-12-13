@@ -534,7 +534,7 @@
 
       formSubmit?.setAttribute('disabled', '');
       entryForm.setAttribute('aria-busy', 'true');
-      setFormStatus('正在发送…', 'pending');
+      setFormStatus('正在发送…可能需要几秒，请不要关闭页面。', 'pending');
 
       fetch(ajaxUrl, {
         method: 'POST',
@@ -542,15 +542,18 @@
         headers: { Accept: 'application/json' },
       })
         .then(async (response) => {
-          const contentType = response.headers.get('content-type') || '';
-          const result =
-            response.ok && contentType.includes('application/json')
-              ? ((await response.json().catch(() => null)) as
-                  | { success?: string | boolean; message?: string }
-                  | null)
+          // FormSubmit 的 AJAX 响应头是 text/html，正文却是 JSON，不能按 Content-Type 判断。
+          const raw = (await response.text().catch(() => '')).replace(/^\uFEFF/, '').trim();
+          let result: { success?: string | boolean; message?: string } | null = null;
+          try {
+            result = raw
+              ? (JSON.parse(raw) as { success?: string | boolean; message?: string })
               : null;
-          const succeeded = result?.success === true || result?.success === 'true';
-          if (!response.ok || !succeeded) {
+          } catch {
+            result = null;
+          }
+          const succeeded = response.ok && (result?.success === true || result?.success === 'true');
+          if (!succeeded) {
             throw new Error(result?.message || '发送失败');
           }
           entryForm.reset();
