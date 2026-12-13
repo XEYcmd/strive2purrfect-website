@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { webpSrcset } from '../lib/img';
 import JoinSection from '../components/JoinSection.astro';
 import { announcements } from '../data/announcements';
 import { registrationLabel, registrationState } from '../data/site';
@@ -136,8 +137,21 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
             >
               <span class="news-card-media">
                 <picture>
-                  {item.imageWebp ? <source type="image/webp" srcset={u(item.imageWebp)} /> : null}
-                  <img src={u(item.image)} alt="" loading="lazy" width="1600" height="1000" />
+                  {item.imageWebp ? (
+                    <source
+                      type="image/webp"
+                      srcset={webpSrcset(u(item.imageWebp))}
+                      sizes="(max-width: 980px) calc(100vw - 40px), 48vw"
+                    />
+                  ) : null}
+                  <img
+                    src={u(item.image)}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    width="1280"
+                    height="800"
+                  />
                 </picture>
                 <span class="news-card-tag">{item.tag}</span>
               </span>
@@ -295,7 +309,13 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       <figure class="news-dialog-figure">
         <picture>
           <source data-news-dialog-source type="image/webp" />
-          <img data-news-dialog-image src={u('/assets/img/poster.jpg')} alt="" width="1600" height="1000" />
+          <img
+            data-news-dialog-image
+            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+            alt=""
+            width="1280"
+            height="800"
+          />
         </picture>
       </figure>
       <div class="news-dialog-copy">
