@@ -494,6 +494,7 @@
     const formStatus = entryForm.querySelector<HTMLElement>('.form-status');
     const formSubmit = entryForm.querySelector<HTMLButtonElement>('button[type="submit"]');
     const formReady = entryForm.dataset.ready === 'true';
+    const formState = entryForm.dataset.state || '';
     const ajaxUrl = entryForm.dataset.ajax || '';
     const qqField = entryForm.querySelector<HTMLInputElement>('input[name="QQ"]');
     const emailField = entryForm.querySelector<HTMLInputElement>('input[name="邮箱"]');
@@ -519,7 +520,11 @@
     entryForm.addEventListener('submit', (event) => {
       event.preventDefault();
       if (!formReady || !ajaxUrl) {
-        setFormStatus('报名邮箱还在确认，暂时不能提交。可以先发邮件联系我们。', 'error');
+        if (formState === 'closed') {
+          setFormStatus('报名通道尚未开启，正式报名开始后即可提交。', 'pending');
+        } else {
+          setFormStatus('报名邮箱还在确认，暂时不能提交。可以先发邮件联系我们。', 'error');
+        }
         return;
       }
       syncContactValidity();

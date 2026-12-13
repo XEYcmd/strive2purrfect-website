@@ -292,7 +292,13 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           <h2 class="cta-title">READY TO BE<br>PURRFECT?<span class="cn">准备好，让每一次击打都变成 Perfect。</span></h2>
         </div>
         <div class="cta-copy">
-          <p>{registrationState === 'open' ? '报名登记已开放。填完表会直接发到组委会邮箱；赛程、曲池和规则会陆续更新在公告里。' : '报名表已经上线。收件邮箱确认后即可提交；赛程、曲池和规则会陆续更新在公告里。'}</p>
+          <p>
+            {registrationState === 'open'
+              ? '报名登记已开放。填完表会直接发到组委会邮箱；赛程、曲池和规则会陆续更新在公告里。'
+              : registrationState === 'pending'
+                ? '报名表已经上线。收件邮箱确认后即可提交；赛程、曲池和规则会陆续更新在公告里。'
+                : '报名通道尚未开启。正式报名开始后会在这里启用；可以先看规则与赛程，提前准备参赛信息。'}
+          </p>
           <div class="cta-actions">
             <a class="btn btn--primary" href={u('/register/')}>填写报名表 <span class="btn-arrow">↗</span></a>
             <a class="btn btn--ghost" href={u('/faq/')}>常见问题 <span class="btn-arrow">→</span></a>

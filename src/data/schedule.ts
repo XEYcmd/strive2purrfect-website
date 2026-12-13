@@ -1,4 +1,4 @@
-import { registrationLabel } from './site';
+import { registrationLabel, registrationState } from './site';
 
 export interface TimelineItem {
   no: string;
@@ -30,12 +30,12 @@ export interface Prize {
 export const timeline: TimelineItem[] = [
   {
     no: '01',
-    title: '报名表上线',
+    title: '报名通道',
     en: 'Registration',
-    desc: '填写报名表，提交游戏 ID、联系方式与参赛项目。组委会收到后会通过你留下的联系方式联系你。',
+    desc: '正式报名开启后填写报名表，提交游戏 ID、联系方式与参赛项目。组委会收到后会通过你留下的联系方式联系你。',
     time: '日期 · 待公布',
     tag: registrationLabel,
-    live: true,
+    live: registrationState === 'open',
   },
   {
     no: '02',

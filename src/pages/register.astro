@@ -25,7 +25,13 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
         </nav>
         <p class="eyebrow">Entry / 报名</p>
         <h1 class="page-title">报名登记。</h1>
-        <p class="page-intro">{registerReady ? '填完这张表，提交后会直接发到组委会邮箱。正式赛程与规则发布后，我们会通过你留下的联系方式确认。' : '报名表已上线。表格会通过 FormSubmit 转发到组委会邮箱，收件邮箱确认后开放提交。'}仅限沈阳二中在校学生。</p>
+        <p class="page-intro">
+          {registerReady
+            ? '填完这张表，提交后会直接发到组委会邮箱。正式赛程与规则发布后，我们会通过你留下的联系方式确认。'
+            : registrationState === 'closed'
+              ? '报名通道尚未开启。正式报名开始后，这张表会在这里重新开放；可以先看规则与赛程，提前准备参赛信息。'
+              : '报名表已上线。表格会通过 FormSubmit 转发到组委会邮箱，收件邮箱确认后开放提交。'}仅限沈阳二中在校学生。
+        </p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Status / 状态</dt>
@@ -33,7 +39,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           </div>
           <div class="page-meta-item">
             <dt>Open / 开放时间</dt>
-            <dd>{registerReady ? '即日起' : registrationState === 'pending' ? '待启用' : '待公布'}</dd>
+            <dd>{registerReady ? '即日起' : registrationState === 'closed' ? '正式报名时开启' : '待启用'}</dd>
           </div>
           <div class="page-meta-item">
             <dt>Method / 报名方式</dt>
@@ -52,15 +58,25 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
         <div class="section-head reveal">
           <p class="section-label">01 / Entry Form</p>
           <div class="section-head-right">
-            <h2 class="section-title">把名字写上来。</h2>
-            <p class="section-lead">带 <span class="required-mark">*</span> 的是必填项；QQ 与邮箱至少填一项，方便我们联系你。信息只用于赛事联系，不会拿去做别的事。</p>
+            <h2 class="section-title">{registerReady ? '把名字写上来。' : '报名表先放在这里。'}</h2>
+            <p class="section-lead">
+              {registerReady
+                ? '带 * 的是必填项；QQ 与邮箱至少填一项，方便我们联系你。信息只用于赛事联系，不会拿去做别的事。'
+                : registrationState === 'closed'
+                  ? '报名通道尚未开启，正式报名开始后即可在这里提交。可以先看规则与赛程，把要填的信息准备好。'
+                  : '带 * 的是必填项；QQ 与邮箱至少填一项，方便我们联系你。信息只用于赛事联系，不会拿去做别的事。'}
+            </p>
           </div>
         </div>
 
         {registerReady ? null : (
           <div class="notice reveal" style="margin-bottom: 28px;">
-            <span class="notice-mark">CHECK</span>
-            <p><strong>报名表收件邮箱还在确认。</strong>表单可以先看，暂时不能提交。等邮箱确定后会在这里直接启用。</p>
+            <span class="notice-mark">{registrationState === 'closed' ? 'STANDBY' : 'CHECK'}</span>
+            {registrationState === 'closed' ? (
+              <p><strong>报名通道暂时关闭。</strong>最后一次测试已完成，正式报名开始后会在本页重新开放。可以先看规则与赛程，提前准备游戏 ID、联系方式、设备与录屏方案。</p>
+            ) : (
+              <p><strong>报名表收件邮箱还在确认。</strong>表单可以先看，暂时不能提交。等邮箱确定后会在这里直接启用。</p>
+            )}
           </div>
         )}
 
@@ -68,6 +84,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           class="entry-form reveal"
           data-entry-form
           data-ready={registerReady ? 'true' : 'false'}
+          data-state={registrationState}
           data-ajax={formAjax}
           action={formAction}
           method="POST"
@@ -127,7 +144,10 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           </div>
 
           <div class="form-foot">
-            <button class="btn btn--primary" type="submit" disabled={!registerReady}>提交报名 <span class="btn-arrow">↗</span></button>
+            <button class="btn btn--primary" type="submit" disabled={!registerReady}>
+              {registerReady ? '提交报名' : registrationState === 'closed' ? '报名尚未开始' : '报名暂未开放'}
+              <span class="btn-arrow">↗</span>
+            </button>
             <p class="form-status" role="status" aria-live="polite"></p>
           </div>
 
@@ -145,7 +165,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
       (function () {
         function bind() {
           var form = document.querySelector('[data-entry-form]');
-          if (!form || form.getAttribute('data-ready') !== 'true') return;
+          if (!form) return;
 
           var statusEl = form.querySelector('.form-status');
           var submitBtn = form.querySelector('button[type="submit"]');
@@ -177,6 +197,17 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           form.addEventListener('submit', function (event) {
             // 主脚本已经接管表单时交给主脚本，避免重复提交。
             if (form.getAttribute('data-ajax-bound') === '1') return;
+
+            if (form.getAttribute('data-ready') !== 'true') {
+              event.preventDefault();
+              setStatus(
+                form.getAttribute('data-state') === 'closed'
+                  ? '报名通道尚未开启，正式报名开始后即可提交。'
+                  : '报名暂未开放。',
+                'pending'
+              );
+              return;
+            }
 
             var ajaxUrl = form.getAttribute('data-ajax');
             var XHR = window.XMLHttpRequest;

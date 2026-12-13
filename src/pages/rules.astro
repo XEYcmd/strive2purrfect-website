@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
+import { registrationState } from '../data/site';
 
 const title = "比赛规则（草案）｜猫二杯 · STRIVE \"2\" PURRFECT";
 const description = "猫二杯比赛规则草案：通用规则、公平竞技、申诉流程与其他说明。最终版本将在正式比赛前发布。";
@@ -143,7 +144,11 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
           <div class="end-cta-copy">
             <p class="eyebrow">Next / 下一步</p>
             <h2 class="section-title">规则看完了，报名还远吗？</h2>
-            <p class="section-lead">报名已经开放。可以先看看报名流程与需要准备的材料。</p>
+            <p class="section-lead">
+              {registrationState === 'open'
+                ? '报名已经开放。可以先看看报名流程与需要准备的材料。'
+                : '报名尚未开始。可以先看看报名流程与需要准备的材料，正式开启后再提交。'}
+            </p>
           </div>
           <div class="end-cta-actions">
             <a class="btn btn--primary" href={u('/register/')}>报名信息 <span class="btn-arrow">↗</span></a>

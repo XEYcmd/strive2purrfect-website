@@ -87,8 +87,8 @@ export const site = {
   registerEmail: 'xeycmd@163.com',
   /** FormSubmit 表单端点（随机字符串）。设置后表单源码中不再出现明文邮箱。 */
   registerEndpoint: 'a45addd0250d8166de101b4ed72759bb',
-  /** 报名表是否开放 */
-  registrationOpen: true,
+  /** 报名表是否开放。正式报名开始时改回 true 并重新部署。 */
+  registrationOpen: false,
   joinRoles: [
     { title: '谱师', desc: '为决赛曲目写谱，敢把判定线玩出花就行。' },
     { title: '曲绘 / 设计', desc: '画曲绘、做周边、排版宣传图，审美在线即可。' },
