@@ -263,7 +263,11 @@
     doc.removeEventListener('keydown', bgmUnlock);
   }
   function bgmUnlock(): void {
-    if (bgmShouldPlay && !bgmPlaying) void playBgm();
+    if (bgmShouldPlay && !bgmPlaying) {
+      // 用户产生交互后再积极缓冲，避免首屏和图片抢带宽。
+      if (audioEl) audioEl.preload = 'auto';
+      void playBgm();
+    }
   }
 
   if (audioDock && audioEl && audioToggle && stageConfig) {
@@ -290,6 +294,7 @@
         pauseBgm();
       } else {
         setBgmPref(true);
+        audioEl.preload = 'auto';
         void playBgm();
       }
     });
