@@ -92,7 +92,18 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
             </label>
             <label class="field">
               <span class="field-label">QQ <em>*</em></span>
-              <input type="text" name="QQ" required inputmode="numeric" autocomplete="off" placeholder="用于赛程通知" />
+              <input
+                type="text"
+                name="QQ"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{5,12}"
+                minlength="5"
+                maxlength="12"
+                title="请输入 5–12 位数字 QQ 号"
+                autocomplete="off"
+                placeholder="5–12 位数字 QQ 号"
+              />
             </label>
             <label class="field">
               <span class="field-label">邮箱</span>
@@ -124,7 +135,10 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
             <p class="form-status" role="status" aria-live="polite"></p>
           </div>
 
-          <p class="form-note">提交后会通过 FormSubmit 转发到组委会邮箱。本站不保存你的信息；如果邮件发送失败，可以直接发邮件联系我们。</p>
+          <p class="form-note">
+            提交后，表单内容会经第三方服务 FormSubmit 转发到组委会邮箱。FormSubmit 会处理提交内容，并可能记录提交者的网络信息用于反滥用；本站不存储你的信息。详见
+            <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit 隐私政策</a>。如果邮件发送失败，可以直接发邮件联系我们。
+          </p>
         </form>
       </div>
     </section>

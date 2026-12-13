@@ -15,7 +15,7 @@ export const announcements: Announcement[] = [
     id: 'final-song',
     date: '2026.12.13',
     title: '决赛曲目板块公开',
-    summary: '决赛曲目的曲绘与谱面均为原创制作，谱师身份将在总决赛揭晓。',
+    summary: '决赛曲的曲绘与谱面为原创制作，曲目本身并非原创；谱师身份将在总决赛揭晓。',
     image: '/assets/img/final-song-glitch.jpg',
     imageWebp: '/assets/img/final-song-glitch.webp',
     alt: '决赛曲目视觉：深色画面上覆盖着噪点、错位色块与绿色信号条，像一段被干扰的影像。',

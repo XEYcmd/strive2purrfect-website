@@ -27,6 +27,7 @@ const {
 
 const canonical = abs(path);
 const ogImage = abs(image);
+const is404 = path === '/404/' || path === '/404.html';
 
 const stageConfig = {
   tracks: Object.fromEntries(
@@ -45,17 +46,17 @@ const stageConfig = {
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : null}
-    <link rel="canonical" href={canonical} />
+    {is404 ? null : <link rel="canonical" href={canonical} />}
     <meta name="theme-color" content="#0e0f12" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
+    {is404 ? null : <meta property="og:url" content={canonical} />}
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1600" />
-    <meta property="og:image:height" content="1131" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -65,7 +66,14 @@ const stageConfig = {
     <link rel="apple-touch-icon" href={u('/assets/img/apple-touch-icon.png')} />
     <link rel="sitemap" href={abs('/sitemap-index.xml')} />
     <link rel="preload" href={u('/assets/fonts/ArchivoBlack-latin.woff2')} as="font" type="font/woff2" crossorigin />
-    <script is:inline>document.documentElement.classList.add("js");</script>
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      // Progressive enhancement guard: if the module script never runs (CDN
+      // failure, blocked request, unsupported browser), show the content again.
+      window.__s2pRevealFallback = window.setTimeout(function () {
+        document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
     <slot name="head" />
     {jsonLd ? <script type="application/ld+json" set:html={jsonLd}></script> : null}
   </head>

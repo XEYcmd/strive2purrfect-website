@@ -315,17 +315,20 @@
       showPausedUi();
     }
 
-    window.setInterval(() => {
-      const next = resolveStage();
-      if (next === bgmStage) return;
-      const wasPlaying = bgmPlaying;
-      const shouldPlay = wasPlaying && bgmShouldPlay;
-      audioEl.pause();
-      bgmPlaying = false;
-      loadBgmTrack(next);
-      if (shouldPlay) void playBgm();
-      else showPausedUi();
-    }, 60_000);
+    const hasStageSchedule = (stageConfig.windows || []).some((item) => item.start);
+    if (hasStageSchedule) {
+      window.setInterval(() => {
+        const next = resolveStage();
+        if (next === bgmStage) return;
+        const wasPlaying = bgmPlaying;
+        const shouldPlay = wasPlaying && bgmShouldPlay;
+        audioEl.pause();
+        bgmPlaying = false;
+        loadBgmTrack(next);
+        if (shouldPlay) void playBgm();
+        else showPausedUi();
+      }, 60_000);
+    }
   }
 
   /* ---------- Ambient room tone + announcement dialog ---------- */
@@ -426,6 +429,7 @@
   const newsTriggers = doc.querySelectorAll<HTMLButtonElement>('[data-news-open]');
   if (newsDialog && newsTriggers.length && typeof newsDialog.showModal === 'function') {
     const newsImage = newsDialog.querySelector<HTMLImageElement>('[data-news-dialog-image]');
+    const newsImageSource = newsDialog.querySelector<HTMLSourceElement>('[data-news-dialog-source]');
     const newsDate = newsDialog.querySelector<HTMLElement>('[data-news-dialog-date]');
     const newsTag = newsDialog.querySelector<HTMLElement>('[data-news-dialog-tag]');
     const newsTitle = newsDialog.querySelector<HTMLElement>('[data-news-dialog-title]');
@@ -443,6 +447,11 @@
         if (newsTitle) newsTitle.textContent = trigger.dataset.newsTitle || '';
         if (newsDate) newsDate.textContent = trigger.dataset.newsDate || '';
         if (newsTag) newsTag.textContent = trigger.dataset.newsTag || '公告';
+        const webp = trigger.dataset.newsImageWebp || '';
+        if (newsImageSource) {
+          if (webp) newsImageSource.setAttribute('srcset', webp);
+          else newsImageSource.removeAttribute('srcset');
+        }
         if (newsImage) {
           newsImage.src = trigger.dataset.newsImage || '';
           newsImage.alt = trigger.dataset.newsAlt || '';
@@ -519,10 +528,15 @@
         headers: { Accept: 'application/json' },
       })
         .then(async (response) => {
-          const result = (await response.json().catch(() => null)) as
-            | { success?: string | boolean; message?: string }
-            | null;
-          if (!response.ok || result?.success === 'false' || result?.success === false) {
+          const contentType = response.headers.get('content-type') || '';
+          const result =
+            response.ok && contentType.includes('application/json')
+              ? ((await response.json().catch(() => null)) as
+                  | { success?: string | boolean; message?: string }
+                  | null)
+              : null;
+          const succeeded = result?.success === true || result?.success === 'true';
+          if (!response.ok || !succeeded) {
             throw new Error(result?.message || '发送失败');
           }
           entryForm.reset();
@@ -564,6 +578,13 @@
     }
   }
 
+  // Reveal handling is ready, so the inline fallback timer is no longer needed.
+  const revealFallback = (window as unknown as { __s2pRevealFallback?: number }).__s2pRevealFallback;
+  if (typeof revealFallback === 'number') {
+    window.clearTimeout(revealFallback);
+    delete (window as unknown as { __s2pRevealFallback?: number }).__s2pRevealFallback;
+  }
+
   /* ---------- Cold mode easter egg ---------- */
   const coldButtons = doc.querySelectorAll<HTMLButtonElement>('[data-cold-toggle]');
   const storageKey = 's2p-cold';
@@ -584,10 +605,6 @@
         'aria-label',
         cold ? '赛事状态：冰冷筹备中，点击切换' : '赛事状态：火热筹备中，点击切换'
       );
-      const label = button.querySelector<HTMLElement>('[data-status-label]');
-      if (label) {
-        label.textContent = cold ? '当前状态：冰冷筹备中' : '当前状态：火热筹备中';
-      }
     });
   }
 

@@ -135,7 +135,10 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
               data-news-body={JSON.stringify(item.body)}
             >
               <span class="news-card-media">
-                <img src={u(item.image)} alt="" loading="lazy" />
+                <picture>
+                  {item.imageWebp ? <source type="image/webp" srcset={u(item.imageWebp)} /> : null}
+                  <img src={u(item.image)} alt="" loading="lazy" width="1600" height="1000" />
+                </picture>
                 <span class="news-card-tag">{item.tag}</span>
               </span>
               <span class="news-card-body">
@@ -290,7 +293,10 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
     <div class="news-dialog-inner">
       <button class="dialog-close" type="button" aria-label="关闭公告">✕</button>
       <figure class="news-dialog-figure">
-        <img data-news-dialog-image src={u('/assets/img/poster.jpg')} alt="" width="1600" height="1000" />
+        <picture>
+          <source data-news-dialog-source type="image/webp" />
+          <img data-news-dialog-image src={u('/assets/img/poster.jpg')} alt="" width="1600" height="1000" />
+        </picture>
       </figure>
       <div class="news-dialog-copy">
         <p class="news-dialog-meta">
