@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { u } from '../../lib/base';
+import { site } from '../../data/site';
+
+const title = '报名已提交｜猫二杯 · STRIVE "2" PURRFECT';
+const description = '猫二杯报名表已提交。组委会会通过你留下的 QQ 或邮箱联系你。';
+const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
+---
+
+<BaseLayout title={title} description={description} path="/register/thanks/" noindex>
+  <main id="main" tabindex="-1">
+    <section class="page-hero">
+      <span class="ghost-word" aria-hidden="true">SENT</span>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑">
+          <a href={u('/')}>Home</a>
+          <span class="sep">/</span>
+          <a href={u('/register/')}>Entry</a>
+          <span class="sep">/</span>
+          <span class="current">Thanks</span>
+        </nav>
+        <p class="eyebrow">Entry / 提交成功</p>
+        <h1 class="page-title">报名已经<br />提交了。</h1>
+        <p class="page-intro">
+          表单已经发到组委会邮箱。接下来会有人通过你留下的 QQ 或邮箱联系你，确认信息并拉进选手群。不用重复提交。
+        </p>
+        <dl class="page-meta">
+          <div class="page-meta-item">
+            <dt>Status / 状态</dt>
+            <dd>已提交</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Next / 下一步</dt>
+            <dd>等待组委会确认</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Channel / 联系方式</dt>
+            <dd>QQ 或邮箱</dd>
+          </div>
+          <div class="page-meta-item">
+            <dt>Contact / 联系</dt>
+            <dd>{contactMail ? <a href={contactMail}>{site.registerEmail}</a> : '待公布'}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="section-label">01 / What Next</p>
+          <div class="section-head-right">
+            <h2 class="section-title">提交之后。</h2>
+            <p class="section-lead">没有立刻收到回复是正常的。赛程与规则还在确认，确认后会统一联系。</p>
+          </div>
+        </div>
+
+        <div class="entry-steps">
+          <article class="entry-step reveal">
+            <p class="entry-step-no">STEP 01</p>
+            <h3>等确认</h3>
+            <p>组委会会核对信息，并通过 QQ 或邮箱联系你。请留意陌生消息与邮件，包括垃圾邮件箱。</p>
+          </article>
+          <article class="entry-step reveal" style="--delay: .05s">
+            <p class="entry-step-no">STEP 02</p>
+            <h3>进选手群</h3>
+            <p>信息确认后会拉你进选手群。赛程、曲池、比赛入口和临时通知都会在群里发布。</p>
+          </article>
+          <article class="entry-step reveal" style="--delay: .1s">
+            <p class="entry-step-no">STEP 03</p>
+            <h3>准备设备与录屏</h3>
+            <p>提前测试游戏运行和录屏方案，确认画面能包含账号、选曲与结算信息。</p>
+          </article>
+        </div>
+
+        <div class="notice reveal" style="margin-top: 34px;">
+          <span class="notice-mark">NOTE</span>
+          <p>
+            <strong>如果填错了信息，或者长时间没有收到回复，</strong>可以直接发邮件说明报名时使用的昵称与游戏 ID，我们会帮你核对。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--line">
+      <div class="container">
+        <div class="end-cta reveal">
+          <div class="end-cta-copy">
+            <p class="eyebrow">Keep Reading / 继续看看</p>
+            <h2 class="section-title">报名只是第一步。</h2>
+            <p class="section-lead">规则、赛程和常见问题都可以先看一遍，比赛开始前就不用临时找答案了。</p>
+          </div>
+          <div class="end-cta-actions">
+            <a class="btn btn--primary" href={u('/rules/')}>查看比赛规则 <span class="btn-arrow">→</span></a>
+            <a class="btn btn--ghost" href={u('/faq/')}>常见问题 <span class="btn-arrow">→</span></a>
+            {contactMail ? <a class="btn btn--ghost" href={contactMail}>发邮件给组委会 <span class="btn-arrow">↗</span></a> : null}
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

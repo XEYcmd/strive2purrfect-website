@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { u } from '../lib/base';
+import { abs, u } from '../lib/base';
 import { registerFaq } from '../data/faq';
 import { registrationLabel, registrationState, site } from '../data/site';
 
@@ -75,6 +75,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           <input type="hidden" name="_subject" value="猫二杯报名登记" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_next" value={abs('/register/thanks/')} />
           <input class="form-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="form-grid">
@@ -141,6 +142,117 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
         </form>
       </div>
     </section>
+
+    <script is:inline>
+      // 表单兜底：主脚本（外部模块）加载失败时，仍在页面内完成 AJAX 提交，
+      // 避免浏览器原生提交到 FormSubmit 的英文白页。
+      (function () {
+        function bind() {
+          var form = document.querySelector('[data-entry-form]');
+          if (!form || form.getAttribute('data-ready') !== 'true') return;
+
+          var statusEl = form.querySelector('.form-status');
+          var submitBtn = form.querySelector('button[type="submit"]');
+          var qq = form.querySelector('input[name="QQ"]');
+          var email = form.querySelector('input[name="邮箱"]');
+          var CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便组委会联系你。';
+          var SUCCESS_MESSAGE = '提交成功。我们已经收到，会尽快通过 QQ 或邮箱联系你。';
+          var FAIL_MESSAGE = '发送失败。请稍后再试，或直接发邮件给组委会。';
+
+          function setStatus(message, state) {
+            if (!statusEl) return;
+            statusEl.textContent = message;
+            statusEl.className = 'form-status is-' + state;
+          }
+
+          function syncContact() {
+            if (!qq) return;
+            var qqEmpty = !qq.value.replace(/\s+/g, '');
+            var mailEmpty = !email || !email.value.replace(/\s+/g, '');
+            if (qq.setCustomValidity) {
+              qq.setCustomValidity(qqEmpty && mailEmpty ? CONTACT_REQUIRED : '');
+            }
+          }
+
+          if (qq) qq.addEventListener('input', syncContact);
+          if (email) email.addEventListener('input', syncContact);
+          syncContact();
+
+          form.addEventListener('submit', function (event) {
+            // 主脚本已经接管表单时交给主脚本，避免重复提交。
+            if (form.getAttribute('data-ajax-bound') === '1') return;
+
+            var ajaxUrl = form.getAttribute('data-ajax');
+            var XHR = window.XMLHttpRequest;
+            if (!ajaxUrl || !XHR || !window.FormData) return; // 极端旧浏览器走原生提交，由 _next 兜底
+
+            event.preventDefault();
+            syncContact();
+            if (form.reportValidity && !form.reportValidity()) return;
+
+            var honey = form.querySelector('input[name="_honey"]');
+            if (honey && honey.value) {
+              setStatus(SUCCESS_MESSAGE, 'success');
+              form.reset();
+              return;
+            }
+
+            if (submitBtn) submitBtn.disabled = true;
+            setStatus('正在发送…可能需要几秒，请不要关闭页面。', 'pending');
+
+            var data = new FormData(form);
+            if (data.delete) data.delete('_next');
+
+            var xhr = new XHR();
+            function done() {
+              if (submitBtn) submitBtn.disabled = false;
+            }
+
+            xhr.open('POST', ajaxUrl, true);
+            xhr.timeout = 30000;
+            if (xhr.setRequestHeader) xhr.setRequestHeader('Accept', 'application/json');
+
+            xhr.onload = function () {
+              var result = null;
+              try {
+                var raw = (xhr.responseText || '').replace(/^\uFEFF/, '').replace(/^\s+|\s+$/g, '');
+                result = raw ? JSON.parse(raw) : null;
+              } catch (error) {
+                result = null;
+              }
+              var ok =
+                xhr.status >= 200 &&
+                xhr.status < 300 &&
+                result &&
+                (result.success === true || result.success === 'true');
+              if (ok) {
+                form.reset();
+                syncContact();
+                setStatus(SUCCESS_MESSAGE, 'success');
+              } else {
+                setStatus(FAIL_MESSAGE, 'error');
+              }
+              done();
+            };
+            xhr.onerror = function () {
+              setStatus(FAIL_MESSAGE, 'error');
+              done();
+            };
+            xhr.ontimeout = function () {
+              setStatus(FAIL_MESSAGE, 'error');
+              done();
+            };
+            xhr.send(data);
+          });
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', bind);
+        } else {
+          bind();
+        }
+      })();
+    </script>
 
     <section class="section section--alt section--line" id="after-submit">
       <div class="container">

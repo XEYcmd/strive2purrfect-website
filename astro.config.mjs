@@ -29,5 +29,10 @@ export default defineConfig({
   build: {
     format: 'directory',
   },
-  integrations: [sitemap()],
+  integrations: [
+    sitemap({
+      // 提交成功页无需被搜索引擎收录。
+      filter: (page) => !page.includes('/register/thanks/'),
+    }),
+  ],
 });

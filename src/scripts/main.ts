@@ -536,9 +536,12 @@
       entryForm.setAttribute('aria-busy', 'true');
       setFormStatus('正在发送…可能需要几秒，请不要关闭页面。', 'pending');
 
+      const payload = new FormData(entryForm);
+      payload.delete('_next');
+
       fetch(ajaxUrl, {
         method: 'POST',
-        body: new FormData(entryForm),
+        body: payload,
         headers: { Accept: 'application/json' },
       })
         .then(async (response) => {
@@ -567,6 +570,9 @@
           formSubmit?.removeAttribute('disabled');
         });
     });
+
+    // 通知页面内联兜底脚本：表单已由主脚本接管。
+    entryForm.dataset.ajaxBound = '1';
   }
 
   /* ---------- Reveal on scroll ---------- */
