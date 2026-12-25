@@ -50,8 +50,10 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           <a class="btn btn--ghost" href={`${u('/event/')}#final-song`}>决赛曲目 <span class="btn-arrow">↘</span></a>
           <button class="status-toggle" type="button" data-cold-toggle aria-pressed="false" aria-label="赛事状态：火热筹备中，点击切换" title="点一下试试">
             <span class="status-dot"></span>
-            <span class="status-hot">火热筹备中</span>
-            <span class="cold-note" aria-hidden="true">冰冷</span>
+            <span class="status-text">
+              <span class="status-hot">火热筹备中</span>
+              <span class="cold-note" aria-hidden="true">冰冷</span>
+            </span>
           </button>
         </div>
       </div>
@@ -211,25 +213,6 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
             <p class="value-en">Better Together</p>
             <p class="value-text">比完赛之后，希望你还愿意留下来，和刚认识的人再开一把。</p>
           </article>
-        </div>
-
-        <div class="stats reveal">
-          <div class="stat">
-            <p class="stat-value"><span>02</span><span class="unit">Projects</span></p>
-            <p class="stat-label">Phigros / Phira 双项目</p>
-          </div>
-          <div class="stat">
-            <p class="stat-value"><span>01</span><span class="unit">Arena</span></p>
-            <p class="stat-label">一个线上赛场</p>
-          </div>
-          <div class="stat">
-            <p class="stat-value"><span>03</span><span class="unit">Stages</span></p>
-            <p class="stat-label">预选 / 小组赛 / 决赛</p>
-          </div>
-          <div class="stat">
-            <p class="stat-value"><span>∞</span><span class="unit">Retry</span></p>
-            <p class="stat-label">为一次 Perfect 重开的次数</p>
-          </div>
         </div>
       </div>
     </section>
