@@ -1,3 +1,5 @@
+import { followChannels } from './site';
+
 export interface FaqLink {
   before: string;
   label: string;
@@ -16,6 +18,9 @@ export interface FaqGroup {
   title: string;
   items: FaqItem[];
 }
+
+const qqGroup = followChannels.find((channel) => channel.key === 'qq')!;
+const tencentChannel = followChannels.find((channel) => channel.key === 'channel')!;
 
 export const faqGroups: FaqGroup[] = [
   {
@@ -118,7 +123,7 @@ export const faqGroups: FaqGroup[] = [
       {
         q: '成绩什么时候公布？',
         body: [
-          '每个阶段结束后，成绩与晋级名单会在官网和选手群公布。具体时间取决于提交量与复核进度，我们会尽量当日或次日更新。',
+          '每个阶段结束后，成绩与晋级名单会在官网、官方 QQ 群与腾讯频道公布。具体时间取决于提交量与复核进度，我们会尽量当日或次日更新。',
         ],
       },
       {
@@ -128,7 +133,7 @@ export const faqGroups: FaqGroup[] = [
           '裁判组会复核材料，必要时要求双方补充证据。',
         ],
         link: {
-          before: '处理结果将在官网或选手群公示。详细流程请查看',
+          before: '处理结果将在官网、官方 QQ 群或腾讯频道公示。详细流程请查看',
           label: '规则页的申诉章节',
           href: '/rules/#appeal',
           after: '。',
@@ -144,7 +149,13 @@ export const faqGroups: FaqGroup[] = [
       {
         q: '怎么联系组委会？',
         body: [
-          '可以通过报名页或页脚公布的组委会邮箱联系我们。QQ 群与 Bilibili 账号确认后也会在公告中公布。',
+          '可以通过报名页或页脚公布的组委会邮箱联系我们，也可以加入 QQ 群（群号 ' +
+            qqGroup.id +
+            '）或腾讯频道「' +
+            tencentChannel.name +
+            '」（频道号 ' +
+            tencentChannel.id +
+            '）。Bilibili 账号仍在准备中，确认后会在公告里公布。',
           '请在提问时尽量描述清楚问题，附上相关页面或截图，能帮我们更快回复。',
         ],
       },

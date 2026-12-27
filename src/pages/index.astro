@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { webpSrcset } from '../lib/img';
 import JoinSection from '../components/JoinSection.astro';
+import FollowSection from '../components/FollowSection.astro';
 import { announcements } from '../data/announcements';
 import { registrationLabel, registrationState } from '../data/site';
 import { abs, u } from '../lib/base';
@@ -264,6 +265,13 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       label="04 / Join"
       title="一起把猫二杯办起来。"
       lead="比赛不只需要选手。缺谱师、曲绘、裁判、直播、宣传，也缺愿意赞助或合作的人。"
+    />
+
+    <FollowSection
+      id="follow"
+      label="05 / Follow"
+      title="找到我们，一起打歌。"
+      lead="赛程提醒、规则更新和临时通知会在 QQ 群与腾讯频道同步。扫码加入，或用手机直接点开链接。"
     />
 
     <!-- CTA -->

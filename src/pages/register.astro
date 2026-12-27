@@ -2,7 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { abs, u } from '../lib/base';
 import { registerFaq } from '../data/faq';
-import { registrationLabel, registrationState, site } from '../data/site';
+import { followChannels, registrationLabel, registrationState, site } from '../data/site';
 
 const title = "报名信息｜猫二杯 · STRIVE \"2\" PURRFECT";
 const description = "猫二杯报名登记：填写报名表，提交后会直接发送到组委会邮箱。仅限沈阳二中在校学生。";
@@ -11,6 +11,9 @@ const formEndpoint = site.registerEndpoint || site.registerEmail;
 const formAction = formEndpoint ? `https://formsubmit.co/${formEndpoint}` : undefined;
 const formAjax = formEndpoint ? `https://formsubmit.co/ajax/${formEndpoint}` : undefined;
 const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
+const followHref = `${u('/')}#follow`;
+const qqChannel = followChannels.find((channel) => channel.key === 'qq')!;
+const tencentChannel = followChannels.find((channel) => channel.key === 'channel')!;
 ---
 
 <BaseLayout title={title} description={description} path="/register/">
@@ -300,12 +303,12 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           <article class="entry-step reveal" style="--delay: .05s">
             <p class="entry-step-no">STEP 02</p>
             <h3>等待确认</h3>
-            <p>组委会会通过 QQ 或邮箱联系你，确认信息并拉进选手群。如果长时间没消息，可以主动来问。</p>
+            <p>组委会会通过 QQ 或邮箱联系你，确认信息并邀请你加入 QQ 群。如果长时间没消息，可以主动来问。</p>
           </article>
           <article class="entry-step reveal" style="--delay: .1s">
             <p class="entry-step-no">STEP 03</p>
             <h3>关注公告</h3>
-            <p>赛程、曲池、规则和比赛入口都会在首页公告与选手群更新。报名只是第一步，别把练曲忘了。</p>
+            <p>赛程、曲池、规则和比赛入口都会在首页公告、QQ 群与腾讯频道更新。报名只是第一步，别把练曲忘了。</p>
           </article>
         </div>
       </div>
@@ -367,7 +370,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
           <p class="section-label">05 / Contact</p>
           <div class="section-head-right">
             <h2 class="section-title">找不到入口，就来问。</h2>
-            <p class="section-lead">报名问题、赞助合作、想加入内务组，都可以发邮件。QQ 群与 Bilibili 账号确认后公布。</p>
+            <p class="section-lead">报名问题、赞助合作、想加入内务组，都可以发邮件；也欢迎先加入 QQ 群或腾讯频道。</p>
           </div>
         </div>
 
@@ -393,12 +396,14 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
               <span class="tag" style="margin-top: 20px;">待公布</span>
             </div>
           )}
-          <div class="contact-card contact-card--muted reveal" style="--delay: .1s">
+          <a class="contact-card reveal" href={followHref} style="--delay: .1s">
             <p class="contact-label">Channel 03</p>
-            <h3>QQ 群 / Bilibili</h3>
-            <p>选手群与官方账号还在准备，群号与主页链接待公布。</p>
-            <span class="tag" style="margin-top: 20px;">待公布</span>
-          </div>
+            <h3>QQ 群 / 腾讯频道</h3>
+            <p>
+              QQ 群 {qqChannel.id} · 腾讯频道「{tencentChannel.name}」{tencentChannel.id}，扫码或点开链接即可加入。
+            </p>
+            <span class="arrow-link">查看二维码与入口 <span>↗</span></span>
+          </a>
         </div>
       </div>
     </section>

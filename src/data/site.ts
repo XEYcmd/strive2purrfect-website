@@ -78,6 +78,50 @@ export interface JoinRole {
   desc: string;
 }
 
+export interface FollowChannel {
+  key: 'qq' | 'channel';
+  kicker: string;
+  platform: string;
+  name: string;
+  idLabel: string;
+  id: string;
+  qr: string;
+  qrSmall: string;
+  url: string;
+  action: string;
+  desc: string;
+}
+
+/** 官方关注渠道。二维码由官方群 / 频道名片裁切，已校验可扫描。 */
+export const followChannels: FollowChannel[] = [
+  {
+    key: 'qq',
+    kicker: 'QQ Group / QQ 群',
+    platform: 'QQ 群',
+    name: '猫二杯官方群',
+    idLabel: '群号',
+    id: '1044975977',
+    qr: '/assets/img/qq-group-qr.webp',
+    qrSmall: '/assets/img/qq-group-qr-400.webp',
+    url: 'https://qm.qq.com/q/aL4BkyPze8',
+    action: '在 QQ 中打开',
+    desc: '赛程提醒、公告同步、约练和对战交流都可以在群里进行。',
+  },
+  {
+    key: 'channel',
+    kicker: 'Tencent Channel / 腾讯频道',
+    platform: '腾讯频道',
+    name: '猫二杯赛事交流',
+    idLabel: '频道号',
+    id: 'pd32911003',
+    qr: '/assets/img/tencent-channel-qr.webp',
+    qrSmall: '/assets/img/tencent-channel-qr-400.webp',
+    url: 'https://pd.qq.com/s/cqaf8naxxk?b=5',
+    action: '打开腾讯频道',
+    desc: '赛事动态、规则更新与赛后内容会同步到频道，关注后不容易漏消息。',
+  },
+];
+
 export const site = {
   name: '猫二杯',
   en: 'STRIVE "2" PURRFECT',
@@ -117,7 +161,10 @@ export const site = {
     { href: '/join/sponsor/', label: '赞助与合作' },
   ] satisfies FooterLink[],
   footerFollow: [
-    { label: 'QQ 群 · 待公布', muted: true },
+    ...followChannels.map((channel) => ({
+      href: '/#follow',
+      label: `${channel.platform} · ${channel.id}`,
+    })),
     { label: 'Bilibili · 待公布', muted: true },
   ] satisfies FooterLink[],
   disclaimer:

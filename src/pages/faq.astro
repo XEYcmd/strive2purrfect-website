@@ -3,11 +3,14 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import JoinSection from '../components/JoinSection.astro';
 import { u } from '../lib/base';
 import { faqCount, faqGroups } from '../data/faq';
-import { registrationLabel, site } from '../data/site';
+import { followChannels, registrationLabel, site } from '../data/site';
 
 const title = "常见问题｜猫二杯 · STRIVE \"2\" PURRFECT";
 const description = "猫二杯常见问题：参赛资格、报名方式、设备与录屏、成绩提交、直播、申诉与奖品发放。";
 const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
+const followHref = `${u('/')}#follow`;
+const qqChannel = followChannels.find((channel) => channel.key === 'qq')!;
+const tencentChannel = followChannels.find((channel) => channel.key === 'channel')!;
 ---
 
 <BaseLayout title={title} description={description} path="/faq/">
@@ -77,7 +80,9 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
             <span class="tag tag--live">Contact</span>
           </div>
           <h2 class="entry-status-title" style="font-size: clamp(1.8rem, 3.6vw, 3.4rem);">还有问题？直接问。</h2>
-          <p class="entry-status-copy">报名、赞助、加入内务组都可以发邮件。QQ 群与 Bilibili 账号确认后会在公告里公布。</p>
+          <p class="entry-status-copy">
+            报名、赞助、加入内务组都可以发邮件。也欢迎加入 QQ 群（{qqChannel.id}）或关注腾讯频道「{tencentChannel.name}」（{tencentChannel.id}），赛事通知会同步更新。Bilibili 账号确认后会在公告里公布。
+          </p>
           <div class="entry-status-foot">
             <p>Contact / {contactMail ? '组委会邮箱' : '待公布'}</p>
             <div class="end-cta-actions">
@@ -86,6 +91,7 @@ const contactMail = site.registerEmail ? `mailto:${site.registerEmail}` : null;
               ) : (
                 <a class="btn btn--primary" href={u('/schedule/')}>查看赛程 <span class="btn-arrow">↗</span></a>
               )}
+              <a class="btn btn--ghost" href={followHref}>QQ 群与频道 <span class="btn-arrow">→</span></a>
               <a class="btn btn--ghost" href={u('/register/')}>报名信息 <span class="btn-arrow">→</span></a>
             </div>
           </div>

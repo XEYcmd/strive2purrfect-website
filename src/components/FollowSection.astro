@@ -1,0 +1,93 @@
+---
+import { u } from '../lib/base';
+import { followChannels } from '../data/site';
+
+interface Props {
+  id?: string;
+  label?: string;
+  title?: string;
+  lead?: string;
+}
+
+const {
+  id = 'follow',
+  label = '05 / Follow',
+  title = '找到我们，一起打歌。',
+  lead = '赛程提醒、规则更新和临时通知会在 QQ 群与腾讯频道同步。扫码加入，或用手机直接点开链接。',
+} = Astro.props;
+
+const headingId = `${id}-title`;
+---
+
+<section class="section section--line follow-section" id={id} aria-labelledby={headingId}>
+  <div class="container">
+    <div class="section-head reveal">
+      <p class="section-label">{label}</p>
+      <div class="section-head-right">
+        <h2 class="section-title" id={headingId}>{title}</h2>
+        <p class="section-lead">{lead}</p>
+      </div>
+    </div>
+
+    <div class="follow-grid">
+      {followChannels.map((channel, index) => {
+        const qrAlt = `${channel.name}二维码，${channel.idLabel} ${channel.id}`;
+        const srcset = `${u(channel.qrSmall)} 400w, ${u(channel.qr)} 800w`;
+        return (
+          <article
+            class:list={['follow-card', `follow-card--${channel.key}`, 'reveal']}
+            style={`--delay: ${index * 0.06}s`}
+          >
+            <button
+              class="follow-qr"
+              type="button"
+              data-qr-open
+              data-qr-src={u(channel.qr)}
+              data-qr-srcset={srcset}
+              data-qr-title={channel.name}
+              data-qr-kicker={channel.kicker}
+              data-qr-id-label={channel.idLabel}
+              data-qr-id={channel.id}
+              data-qr-url={channel.url}
+              data-qr-action={channel.action}
+              data-qr-alt={qrAlt}
+              aria-label={`放大查看${channel.name}二维码`}
+            >
+              <img
+                src={u(channel.qr)}
+                srcset={srcset}
+                sizes="(max-width: 680px) 220px, 232px"
+                width="800"
+                height="800"
+                alt={qrAlt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span class="follow-qr-hint" aria-hidden="true">点击放大 <span>↗</span></span>
+            </button>
+
+            <div class="follow-card-body">
+              <p class="follow-kicker">{channel.kicker}</p>
+              <h3 class="follow-name">{channel.name}</h3>
+              <p class="follow-id">
+                <span>{channel.idLabel}</span>
+                <strong>{channel.id}</strong>
+              </p>
+              <p class="follow-desc">{channel.desc}</p>
+              <div class="follow-actions">
+                <a class="arrow-link" href={channel.url} target="_blank" rel="noopener noreferrer">
+                  {channel.action} <span>↗</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+
+    <p class="follow-note reveal">
+      <span class="follow-note-dot" aria-hidden="true"></span>
+      Bilibili 账号仍在筹备中，确认后会在首页公告与 QQ 群同步。
+    </p>
+  </div>
+</section>

@@ -12,6 +12,36 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  /* ---------- Deep-link anchor: jump straight to the target on load ---------- */
+  if (window.location.hash.length > 1) {
+    let anchorTarget: HTMLElement | null = null;
+    try {
+      anchorTarget = doc.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    } catch {
+      anchorTarget = null;
+    }
+    if (anchorTarget) {
+      const root = doc.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      anchorTarget.scrollIntoView({ block: 'start' });
+      // 深链落点已经在视口内，跳过入场过渡，避免首屏停在透明状态。
+      const instantReveals: HTMLElement[] = [];
+      doc.querySelectorAll<HTMLElement>('.reveal').forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) {
+          el.classList.add('reveal--instant', 'is-visible');
+          instantReveals.push(el);
+        }
+      });
+      window.requestAnimationFrame(() => {
+        root.style.scrollBehavior = previousBehavior;
+        instantReveals.forEach((el) => el.classList.remove('reveal--instant'));
+      });
+      onScroll();
+    }
+  }
+
   /* ---------- Mobile navigation ---------- */
   const navToggle = doc.querySelector<HTMLButtonElement>('.nav-toggle');
   const siteNav = doc.querySelector<HTMLElement>('#site-nav');
@@ -491,6 +521,63 @@
       doc.body.classList.remove('dialog-open');
       stopAmbient();
       newsReturnFocus?.focus();
+    });
+  }
+
+  /* ---------- QR dialog ---------- */
+  const qrDialog = doc.getElementById('qr-dialog') as HTMLDialogElement | null;
+  const qrTriggers = doc.querySelectorAll<HTMLButtonElement>('[data-qr-open]');
+  if (qrDialog && qrTriggers.length && typeof qrDialog.showModal === 'function') {
+    const qrImage = qrDialog.querySelector<HTMLImageElement>('[data-qr-dialog-image]');
+    const qrKicker = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-kicker]');
+    const qrTitle = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-title]');
+    const qrIdLabel = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-id-label]');
+    const qrId = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-id]');
+    const qrAction = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-action]');
+    const qrLink = qrDialog.querySelector<HTMLAnchorElement>('[data-qr-dialog-link]');
+    const qrClose = qrDialog.querySelector<HTMLButtonElement>('[data-qr-close]');
+    let qrReturnFocus: HTMLElement | null = null;
+
+    const markQrImageLoaded = (): void => {
+      qrImage?.classList.add('is-loaded');
+    };
+    qrImage?.addEventListener('load', markQrImageLoaded);
+    qrImage?.addEventListener('error', markQrImageLoaded);
+
+    const closeQr = (): void => {
+      if (qrDialog.open) qrDialog.close();
+    };
+
+    qrTriggers.forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        qrReturnFocus = trigger;
+        const data = trigger.dataset;
+        if (qrKicker) qrKicker.textContent = data.qrKicker || '';
+        if (qrTitle) qrTitle.textContent = data.qrTitle || '';
+        if (qrIdLabel) qrIdLabel.textContent = data.qrIdLabel || '';
+        if (qrId) qrId.textContent = data.qrId || '';
+        if (qrAction) qrAction.textContent = data.qrAction || '打开链接';
+        if (qrLink) qrLink.href = data.qrUrl || '#';
+        if (qrImage) {
+          qrImage.classList.remove('is-loaded');
+          qrImage.removeAttribute('srcset');
+          qrImage.removeAttribute('sizes');
+          qrImage.alt = data.qrAlt || '';
+          qrImage.src = data.qrSrc || '';
+          if (qrImage.complete && qrImage.naturalWidth > 0) markQrImageLoaded();
+        }
+        if (!qrDialog.open) qrDialog.showModal();
+        doc.body.classList.add('dialog-open');
+      });
+    });
+
+    qrClose?.addEventListener('click', closeQr);
+    qrDialog.addEventListener('click', (event) => {
+      if (event.target === qrDialog) closeQr();
+    });
+    qrDialog.addEventListener('close', () => {
+      doc.body.classList.remove('dialog-open');
+      qrReturnFocus?.focus();
     });
   }
 

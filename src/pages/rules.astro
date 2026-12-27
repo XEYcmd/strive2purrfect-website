@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
-import { registrationState } from '../data/site';
+import { followChannels, registrationState } from '../data/site';
 
+const qqChannel = followChannels.find((channel) => channel.key === 'qq')!;
+const tencentChannel = followChannels.find((channel) => channel.key === 'channel')!;
 const title = "比赛规则（草案）｜猫二杯 · STRIVE \"2\" PURRFECT";
 const description = "猫二杯比赛规则草案：通用规则、公平竞技、申诉流程与其他说明。最终版本将在正式比赛前发布。";
 ---
@@ -19,7 +21,7 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
         </nav>
         <p class="eyebrow">Rules / 比赛规则</p>
         <h1 class="page-title">比赛规则<br>（草案）</h1>
-        <p class="page-intro">以下为规则框架草案，涵盖通用规则、公平竞技、申诉流程与其他说明。最终版本会在正式比赛前发布，所有参赛者需确认并遵守最终规则。如果你发现漏洞或不合理之处，欢迎通过选手群或组委会邮箱提出。</p>
+        <p class="page-intro">以下为规则框架草案，涵盖通用规则、公平竞技、申诉流程与其他说明。最终版本会在正式比赛前发布，所有参赛者需确认并遵守最终规则。如果你发现漏洞或不合理之处，欢迎通过官方 QQ 群、腾讯频道或组委会邮箱提出。</p>
         <dl class="page-meta">
           <div class="page-meta-item">
             <dt>Version / 版本</dt>
@@ -70,7 +72,7 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
                 <li><strong>赛段结构：</strong>比赛分为预选、小组赛、决赛三个赛段。预选与小组赛仅设 Phigros，Phira 仅在决赛阶段加入。</li>
                 <li><strong>比赛形式：</strong>全程线上进行。预选与小组赛提交成绩录屏，决赛进行直播或录屏对抗。具体平台与直播安排待公布。</li>
                 <li><strong>录屏要求：</strong>需全程连续录制，不得剪辑、加速或拼接。画面应包含游戏 ID、选曲、游玩过程与结算。建议保留原始文件直至赛事结束。</li>
-                <li><strong>赛程沟通：</strong>以官网和选手群公告为准。参赛者需在指定时间内响应赛程安排。无故迟到或失联可能被判负，具体情况由裁判组裁定。</li>
+                <li><strong>赛程沟通：</strong>以官网、官方 QQ 群与腾讯频道公告为准。参赛者需在指定时间内响应赛程安排。无故迟到或失联可能被判负，具体情况由裁判组裁定。</li>
                 <li><strong>设备与网络：</strong>参赛者自备设备与网络，建议准备备用设备与网络方案。因个人设备、网络或操作失误导致的成绩问题，组委会不承担补赛责任，最终规则另有规定的除外。</li>
                 <li><strong>账号与昵称：</strong>禁止共享账号、代打或冒用他人身份。昵称与头像不得包含违法、色情、暴力或人身攻击内容。</li>
                 <li><strong>规则变更：</strong>组委会有权根据实际情况调整赛程与规则。重大变更会提前公告；参赛者继续参赛即视为接受变更后的规则。</li>
@@ -107,7 +109,7 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
               <ol class="rule-list">
                 <li><strong>申诉窗口：</strong>成绩或判罚公布后 24 小时内（拟定）。逾期原则上不再受理，除非出现新的关键证据。</li>
                 <li><strong>提交方式：</strong>通过组委会指定的申诉渠道提交，需说明具体问题、发生时间，并附上录屏、截图或原始文件。渠道将在报名公告中公布。</li>
-                <li><strong>处理流程：</strong>裁判组复核材料，必要时要求双方补充原始录屏或进行复赛。处理结果将在官网或选手群公示。</li>
+                <li><strong>处理流程：</strong>裁判组复核材料，必要时要求双方补充原始录屏或进行复赛。处理结果将在官网、官方 QQ 群或腾讯频道公示。</li>
                 <li><strong>处理时限：</strong>组委会预计在收到完整材料后 48 小时内给出答复（拟定）。复杂情况可能延长，但会告知进度。</li>
                 <li><strong>最终裁决：</strong>裁判组的处理结果为最终结果。若发现明显事实错误或新证据，组委会有权重新复核。</li>
                 <li><strong>不影响赛程：</strong>申诉期间，未涉及争议的其他场次照常进行。恶意利用申诉拖延赛程的，组委会有权拒绝受理。</li>
@@ -125,12 +127,12 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
                 <li>如遇不可抗力、平台故障或其他无法控制的情况，组委会有权调整、延期或取消比赛，并尽可能提前通知。</li>
                 <li>本站与 Phigros、Phira 官方无隶属关系。相关游戏名称、商标、谱面与素材版权归各自权利人所有。</li>
                 <li>参赛者的报名信息仅用于赛事组织与联系，不会用于商业用途。直播与录播中可能展示选手昵称与游戏画面。</li>
-                <li>报名即视为已阅读并同意本规则（最终版）。如对规则有疑问，可通过选手群或组委会邮箱联系。</li>
+                <li>报名即视为已阅读并同意本规则（最终版）。如对规则有疑问，可通过官方 QQ 群、腾讯频道或组委会邮箱联系。</li>
                 <li><strong>版本记录：</strong>v0.1 / 2026.12 / 初稿。后续版本将补充曲池、小组赛分组、晋级名额、奖品与具体时间。</li>
               </ul>
               <div class="notice rule-note">
                 <span class="notice-mark">CONTACT</span>
-                <p><strong>对规则有疑问？</strong>组委会邮箱见报名页；选手群确认后会在公告中公布，届时欢迎联系我们。</p>
+                <p><strong>对规则有疑问？</strong>组委会邮箱见报名页；也欢迎加入官方 QQ 群（{qqChannel.id}）或关注腾讯频道（{tencentChannel.id}），入口见首页关注区。</p>
               </div>
             </section>
           </div>
