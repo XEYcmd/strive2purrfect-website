@@ -1,10 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { webpSrcset } from '../lib/img';
 import JoinSection from '../components/JoinSection.astro';
 import FollowSection from '../components/FollowSection.astro';
-import { announcements } from '../data/announcements';
-import { registrationLabel, registrationState } from '../data/site';
+import { registrationLabel } from '../data/site';
 import { abs, u } from '../lib/base';
 
 const title = "猫二杯 · STRIVE \"2\" PURRFECT｜沈阳二中民办音游比赛";
@@ -113,68 +111,11 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       </div>
     </div>
 
-    <!-- Bulletin -->
-    <section class="section section--alt section--line" id="news">
-      <div class="container">
-        <div class="section-head reveal">
-          <p class="section-label">01 / Bulletin</p>
-          <div class="section-head-right">
-            <h2 class="section-title">最新公告</h2>
-            <p class="section-lead">本栏目发布赛事进展、报名安排及规则更新。点击图片可查看大图。</p>
-          </div>
-        </div>
-
-        <div class="news-grid">
-          {announcements.map((item) => (
-            <button
-              class="news-card reveal"
-              type="button"
-              data-news-open
-              data-news-title={item.title}
-              data-news-date={item.date}
-              data-news-image={u(item.image)}
-              data-news-image-webp={item.imageWebp ? u(item.imageWebp) : ''}
-              data-news-alt={item.alt}
-              data-news-tag={item.tag}
-              data-news-body={JSON.stringify(item.body)}
-            >
-              <span class="news-card-media">
-                <picture>
-                  {item.imageWebp ? (
-                    <source
-                      type="image/webp"
-                      srcset={webpSrcset(u(item.imageWebp))}
-                      sizes="(max-width: 980px) calc(100vw - 40px), 48vw"
-                    />
-                  ) : null}
-                  <img
-                    src={u(item.image)}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    width="1280"
-                    height="800"
-                  />
-                </picture>
-                <span class="news-card-tag">{item.tag}</span>
-              </span>
-              <span class="news-card-body">
-                <span class="news-card-date">{item.date}</span>
-                <span class="news-card-title">{item.title}</span>
-                <span class="news-card-summary">{item.summary}</span>
-                <span class="news-card-more">查看 <span aria-hidden="true">↗</span></span>
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-    </section>
-
     <!-- About -->
     <section class="section" id="about">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">02 / About</p>
+          <p class="section-label">01 / About</p>
           <h2 class="section-title">以规范赛事促进交流</h2>
         </div>
 
@@ -222,7 +163,7 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
     <section class="section section--line" id="format">
       <div class="container">
         <div class="section-head reveal">
-          <p class="section-label">03 / Format</p>
+          <p class="section-label">02 / Format</p>
           <div class="section-head-right">
             <h2 class="section-title">赛制安排</h2>
             <p class="section-lead">本赛事全程线上进行，采用个人赛制。预选与小组赛仅设 Phigros，决赛增设 Phira。具体日期、曲池及晋级名额将在确认后公布。</p>
@@ -259,14 +200,14 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
 
     <JoinSection
       id="join"
-      label="04 / Join"
+      label="03 / Join"
       title="赛事招募与合作"
       lead="————————"
     />
 
     <FollowSection
       id="follow"
-      label="05 / Follow"
+      label="04 / Follow"
       title="找到我们，一起打歌。"
       lead="赛程提醒、规则更新及临时通知将同步发布于 QQ 群和腾讯频道。可扫码加入，或通过手机打开相应链接。"
     />
@@ -280,15 +221,9 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
           <h2 class="cta-title">READY TO BE<br>PURRFECT?<span class="cn">准备好，让每一次击打都变成 Perfect。</span></h2>
         </div>
         <div class="cta-copy">
-          <p>
-            {registrationState === 'open'
-              ? '报名登记已开放。填完表会直接发到赛事组邮箱；赛程、曲池和规则会陆续更新在公告里。'
-              : registrationState === 'pending'
-                ? '报名表已经上线。收件邮箱确认后即可提交；赛程、曲池和规则会陆续更新在公告里。'
-                : '报名通道尚未开启。正式报名开始后会在这里启用；可以先看规则与赛程，提前准备参赛信息。'}
-          </p>
+          <p>报名通道尚未开启，正式开启时间将另行通知。可以先查看规则与赛程，提前准备参赛信息。</p>
           <div class="cta-actions">
-            <a class="btn btn--primary" href={u('/register/')}>填写报名表 <span class="btn-arrow">↗</span></a>
+            <a class="btn btn--primary" href={u('/rules/')}>查看比赛规则 <span class="btn-arrow">↗</span></a>
             <a class="btn btn--ghost" href={u('/faq/')}>常见问题 <span class="btn-arrow">→</span></a>
           </div>
           <p class="cta-fineprint">Individual / 个人参赛 · Online / 线上进行 · Phigros / Phira</p>
@@ -296,28 +231,4 @@ const jsonLd = JSON.stringify({"@context": "https://schema.org", "@type": "WebSi
       </div>
     </section>
   </main>
-
-  <dialog class="news-dialog" id="news-dialog" aria-labelledby="news-dialog-title">
-    <div class="news-dialog-inner">
-      <button class="dialog-close" type="button" aria-label="关闭公告">✕</button>
-      <figure class="news-dialog-figure">
-        <img
-          data-news-dialog-image
-          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
-          alt=""
-          width="1280"
-          height="800"
-          decoding="async"
-        />
-      </figure>
-      <div class="news-dialog-copy">
-        <p class="news-dialog-meta">
-          <span data-news-dialog-date>2026.12</span>
-          <span class="tag" data-news-dialog-tag>公告</span>
-        </p>
-        <h2 class="news-dialog-title" id="news-dialog-title" data-news-dialog-title>最新公告</h2>
-        <div class="news-dialog-body" data-news-dialog-body></div>
-      </div>
-    </div>
-  </dialog>
 </BaseLayout>

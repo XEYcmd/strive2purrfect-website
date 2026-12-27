@@ -145,8 +145,7 @@ export const site = {
     { href: '/event/', label: '赛事', index: '02' },
     { href: '/schedule/', label: '赛程', index: '03' },
     { href: '/rules/', label: '规则', index: '04' },
-    { href: '/register/', label: '报名', index: '05' },
-    { href: '/faq/', label: 'FAQ', index: '06' },
+    { href: '/faq/', label: 'FAQ', index: '05' },
   ] satisfies NavItem[],
   footerEvent: [
     { href: '/event/', label: '赛事介绍' },
@@ -155,7 +154,6 @@ export const site = {
     { href: '/rules/', label: '比赛规则' },
   ] satisfies FooterLink[],
   footerJoin: [
-    { href: '/register/', label: '报名信息' },
     { href: '/faq/', label: '常见问题' },
     { href: '/join/staff/', label: '内务组招募' },
     { href: '/join/sponsor/', label: '赞助与合作' },

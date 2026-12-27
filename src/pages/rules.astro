@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { u } from '../lib/base';
-import { followChannels, registrationState } from '../data/site';
+import { followChannels } from '../data/site';
 
 const qqChannel = followChannels.find((channel) => channel.key === 'qq')!;
 const tencentChannel = followChannels.find((channel) => channel.key === 'channel')!;
@@ -113,7 +113,7 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
               </ul>
               <div class="notice rule-note">
                 <span class="notice-mark">CONTACT</span>
-                <p><strong>对规则有疑问？</strong>赛事组邮箱见报名页；也欢迎加入官方 QQ 群（{qqChannel.id}）或关注腾讯频道（{tencentChannel.id}），入口见首页关注区。</p>
+                <p><strong>对规则有疑问？</strong>赛事组邮箱见 FAQ 与页脚；也欢迎加入官方 QQ 群（{qqChannel.id}）或关注腾讯频道（{tencentChannel.id}），入口见首页关注区。</p>
               </div>
             </section>
           </div>
@@ -126,15 +126,11 @@ const description = "猫二杯比赛规则草案：通用规则、公平竞技�
         <div class="end-cta reveal">
           <div class="end-cta-copy">
             <p class="eyebrow">Next / 下一步</p>
-            <h2 class="section-title">规则看完了，报名还远吗？</h2>
-            <p class="section-lead">
-              {registrationState === 'open'
-                ? '报名已经开放。可以先看看报名流程与需要准备的材料。'
-                : '报名尚未开始。可以先看看报名流程与需要准备的材料，正式开启后再提交。'}
-            </p>
+            <h2 class="section-title">规则看完了，再看看赛程。</h2>
+            <p class="section-lead">赛程、赛制与奖项设置都在赛程页。正式报名开启后会另行通知。</p>
           </div>
           <div class="end-cta-actions">
-            <a class="btn btn--primary" href={u('/register/')}>报名信息 <span class="btn-arrow">↗</span></a>
+            <a class="btn btn--primary" href={u('/schedule/')}>赛程与奖项 <span class="btn-arrow">↗</span></a>
             <a class="btn btn--ghost" href={u('/faq/')}>常见问题 <span class="btn-arrow">→</span></a>
           </div>
         </div>
