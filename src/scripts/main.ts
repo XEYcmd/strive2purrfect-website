@@ -131,6 +131,7 @@
   let bgmDucked = false;
   let bgmFade: number | null = null;
   let lastBgmSave = 0;
+  let pendingResumeTime = 0;
 
   function bgmPref(): boolean {
     try {
@@ -206,23 +207,25 @@
     const track = trackFor(stage);
     if (!track) return;
     bgmStage = stage;
+    pendingResumeTime = resumeTime > 1 ? resumeTime : 0;
+    audioEl.preload = bgmPref() ? 'auto' : 'metadata';
     audioEl.src = track.src;
     audioEl.load();
-    if (resumeTime > 1) {
-      audioEl.addEventListener(
-        'loadedmetadata',
-        () => {
-          try {
-            const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
-            audioEl.currentTime = duration ? Math.min(resumeTime, Math.max(0, duration - 1)) : resumeTime;
-          } catch {
-            /* seeking can fail before the file is ready */
-          }
-        },
-        { once: true }
-      );
-    }
     updateAudioLabels();
+  }
+
+  function whenBgmMetadataReady(): Promise<void> {
+    if (!audioEl || audioEl.readyState >= 1) return Promise.resolve();
+    return new Promise((resolve) => {
+      const target = audioEl;
+      const done = (): void => {
+        target.removeEventListener('loadedmetadata', done);
+        target.removeEventListener('error', done);
+        resolve();
+      };
+      target.addEventListener('loadedmetadata', done);
+      target.addEventListener('error', done);
+    });
   }
 
   function fadeBgmVolume(target: number, duration = 400): void {
@@ -248,8 +251,27 @@
   async function playBgm(): Promise<void> {
     if (!audioEl) return;
     bgmShouldPlay = true;
+    audioEl.preload = 'auto';
     try {
+      if (pendingResumeTime > 0) {
+        await whenBgmMetadataReady();
+        if (!bgmShouldPlay) return;
+        if (pendingResumeTime > 0) {
+          const resumeAt = pendingResumeTime;
+          pendingResumeTime = 0;
+          try {
+            const duration = Number.isFinite(audioEl.duration) ? audioEl.duration : 0;
+            audioEl.currentTime = duration ? Math.min(resumeAt, Math.max(0, duration - 1)) : resumeAt;
+          } catch {
+            /* seeking can fail before the file is ready */
+          }
+        }
+      }
       await audioEl.play();
+      if (!bgmShouldPlay) {
+        audioEl.pause();
+        return;
+      }
       bgmPlaying = true;
       audioEl.volume = bgmDucked ? BGM_DUCK_VOLUME : BGM_VOLUME;
       updateAudioLabels();
@@ -312,8 +334,10 @@
       /* ignore */
     }
 
+    const allowPreload = bgmPref();
+    audioEl.preload = allowPreload ? 'auto' : 'metadata';
     loadBgmTrack(bgmStage, resumeTime);
-    bgmShouldPlay = bgmPref();
+    bgmShouldPlay = allowPreload;
 
     audioToggle.addEventListener('click', () => {
       if (bgmPlaying) {
