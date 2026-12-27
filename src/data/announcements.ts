@@ -14,8 +14,8 @@ export const announcements: Announcement[] = [
   {
     id: 'final-song',
     date: '2026.12.13',
-    title: '决赛曲目板块公开',
-    summary: '决赛曲的曲绘与谱面为原创制作，曲目本身并非原创；谱师身份将在总决赛揭晓。',
+    title: '决赛曲目相关信息公布',
+    summary: '决赛曲目的曲绘与谱面为原创制作，音乐作品本身并非原创。谱师身份将在总决赛公布。',
     image: '/assets/img/final-song-glitch.jpg',
     imageWebp: '/assets/img/final-song-glitch.webp',
     alt: '决赛曲目视觉：深色画面上覆盖着噪点、错位色块与绿色信号条，像一段被干扰的影像。',
@@ -28,8 +28,8 @@ export const announcements: Announcement[] = [
   {
     id: 'entry-test',
     date: '2026.12.13',
-    title: '报名表测试完成',
-    summary: '报名通道已完成最后测试，将在正式报名开始时开启。',
+    title: '报名系统测试完成',
+    summary: '报名表已完成测试，报名入口将在报名正式启动后开放。',
     image: '/assets/img/poster.jpg',
     imageWebp: '/assets/img/poster.webp',
     alt: '猫二杯海报：三角 Logo、STRIVE "2" PURRFECT 字样与「火热筹划中」字样。',

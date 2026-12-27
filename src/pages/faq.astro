@@ -41,7 +41,7 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           </div>
           <div class="page-meta-item">
             <dt>Contact / 联系</dt>
-            <dd>{contactMail ? <a href={contactMail}>组委会邮箱</a> : '待公布'}</dd>
+            <dd>{contactMail ? <a href={contactMail}>赛事组邮箱</a> : '待公布'}</dd>
           </div>
         </dl>
       </div>
@@ -84,7 +84,7 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
             报名、赞助、加入内务组都可以发邮件。也欢迎加入 QQ 群（{qqChannel.id}）或关注腾讯频道「{tencentChannel.name}」（{tencentChannel.id}），赛事通知会同步更新。Bilibili 账号确认后会在公告里公布。
           </p>
           <div class="entry-status-foot">
-            <p>Contact / {contactMail ? '组委会邮箱' : '待公布'}</p>
+            <p>Contact / {contactMail ? '赛事组邮箱' : '待公布'}</p>
             <div class="end-cta-actions">
               {contactMail ? (
                 <a class="btn btn--primary" href={contactMail}>发邮件问我们 <span class="btn-arrow">↗</span></a>
@@ -102,8 +102,8 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
     <JoinSection
       id="join"
       label="Join / 加入我们"
-      title="不打比赛，也能来帮忙。"
-      lead="缺谱师、曲绘、裁判、直播、宣传，也缺愿意赞助或合作的人。"
+      title="赛事招募与合作"
+      lead="为保障赛事顺利开展，现面向校内外招募谱面制作、视觉设计、赛事执行、直播及宣传等工作人员，并接受符合赛事原则的赞助与资源合作。"
       compact
     />
   </main>

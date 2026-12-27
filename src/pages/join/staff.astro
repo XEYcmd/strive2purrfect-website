@@ -6,43 +6,43 @@ import { site } from '../../data/site';
 
 const title = '内务组招募｜猫二杯 · STRIVE "2" PURRFECT';
 const description =
-  '猫二杯内务组招募：谱师、曲绘与设计、裁判与赛事执行、直播与剪辑、宣传与外联。沈阳二中在校学生均可报名，联系方式为组委会邮箱。';
+  '猫二杯内务组招募：谱师、曲绘与设计、裁判与赛事执行、直播与剪辑、宣传与外联。沈阳二中在校学生均可报名，联系方式为赛事组邮箱。';
 const email = site.registerEmail;
 const mailHref = contactMailto(
   '猫二杯内务组报名',
-  '你好，我想加入猫二杯内务组。\n\n想做的岗位：\n年级 / 称呼：\n每周大概能投入的时间：\n简单介绍一下自己：\n'
+  '你好，我想申请加入猫二杯内务组。\n\n意向岗位：\n年级或称呼：\n每周可投入时间：\n个人情况简介：\n'
 );
 
 const roles = [
   {
     no: '01',
     title: '谱师',
-    desc: '为决赛曲目写谱。了解 Phigros 或 Phira 的谱面机制，敢把判定线玩出花，也愿意按反馈修改。',
+    desc: '参与决赛曲目谱面制作。应了解 Phigros 或 Phira 的谱面机制，并能根据审核意见完成修改。',
   },
   {
     no: '02',
     title: '曲绘 / 设计',
-    desc: '画曲绘、做周边、排版宣传图。手绘、平面、动效都可以，能按时交稿比风格更重要。',
+    desc: '负责曲绘、纪念周边及宣传物料设计。手绘、平面或动效方向均可，应能按照约定时间完成交付。',
   },
   {
     no: '03',
     title: '裁判 / 赛事执行',
-    desc: '核对成绩、跟进赛程、处理申诉。需要耐心和细心，比赛日能稳定在线。',
+    desc: '负责成绩核验、赛程执行及申诉材料处理。工作应耐心细致，并能在比赛期间保持稳定在线。',
   },
   {
     no: '04',
     title: '直播 / 剪辑',
-    desc: '导播、解说、切片。会 OBS 或剪辑软件更好，不会也可以从场控做起。',
+    desc: '负责赛事导播、解说及影像剪辑。具备 OBS 或剪辑软件使用经验者优先，无相关经验者可从场控工作开始参与。',
   },
   {
     no: '05',
     title: '宣传 / 外联',
-    desc: '写公告、发动态、联系赞助或其他社团。擅长表达、愿意主动找人聊就行。',
+    desc: '负责公告撰写、信息发布及赞助方、其他社团的联络。应具备基本的文字表达和沟通协调能力。',
   },
   {
     no: '06',
     title: '其他 / 都想试试',
-    desc: '没有列出的技能也可以说。网站、翻译、活动策划、线上场控，能帮上忙的都算。',
+    desc: '具备网站建设、翻译、活动策划或线上场控等能力者，也可申请其他岗位或综合岗位。',
   },
 ];
 
@@ -50,22 +50,22 @@ const steps = [
   {
     no: 'STEP 01',
     title: '发邮件',
-    desc: '写清楚想做的岗位、年级或称呼、每周能投入的时间，简单介绍一下自己。',
+    desc: '注明意向岗位、年级或称呼、每周可投入时间，并简要介绍个人情况。',
   },
   {
     no: 'STEP 02',
-    title: '聊一聊',
-    desc: '我们会回信约时间，聊聊你想做什么、能做什么，也回答你的问题。',
+    title: '沟通确认',
+    desc: '赛事组通过邮件回复并约定沟通时间，了解申请者的参与意向，同时解答相关问题。',
   },
   {
     no: 'STEP 03',
-    title: '试做一个小任务',
-    desc: '用一个很小的任务看看合作方式，比如一段谱面、一张图或一次场控。',
+    title: '试做任务',
+    desc: '根据意向岗位安排谱面片段、视觉设计或线上场控等单项任务，以确认分工及合作方式。',
   },
   {
     no: 'STEP 04',
     title: '正式加入',
-    desc: '双方都觉得合适就加入内务组，进入对应的工作群，按赛程分工。',
+    desc: '双方确认合作意向后，申请者加入相应工作群，并根据赛程安排参与具体工作。',
   },
 ];
 ---
@@ -83,9 +83,9 @@ const steps = [
           <span class="current">Staff</span>
         </nav>
         <p class="eyebrow">Join / 内务组招募</p>
-        <h1 class="page-title">不打比赛，<br />也能来帮忙。</h1>
+        <h1 class="page-title">内务组招募</h1>
         <p class="page-intro">
-          猫二杯不只需要选手。谱面、曲绘、裁判、直播、宣传，每个环节都要有人做。你不用什么都会，告诉我们你能做什么、每周大概有多少时间，剩下的可以一起学。
+          为保障赛事各项工作顺利开展，现招募谱面制作、视觉设计、赛事执行、直播及宣传等岗位成员。报名者可根据个人能力、兴趣及可投入时间选择岗位，无相关经验者可从基础工作开始参与。
         </p>
         <dl class="page-meta">
           <div class="page-meta-item">
@@ -114,7 +114,7 @@ const steps = [
           <p class="section-label">01 / Roles</p>
           <div class="section-head-right">
             <h2 class="section-title">我们在找这些位置。</h2>
-            <p class="section-lead">可以只选一个，也可以说「都能试试」。没有经验没关系，愿意学、能回消息更重要。</p>
+            <p class="section-lead">报名岗位可选择一项或多项。赛事组将综合考虑报名者的时间投入、沟通配合、学习意愿及任务完成情况。</p>
           </div>
         </div>
 
@@ -133,7 +133,7 @@ const steps = [
         <div class="notice reveal" style="margin-top: 34px;">
           <span class="notice-mark">NOTE</span>
           <p>
-            <strong>没有经验也可以。</strong>比起现成的技能，我们更在意你能不能稳定回消息、愿不愿意把一件事做完。岗位可以一人多选，也可以先从一个小任务开始。
+            <strong>无相关经验者均可报名。</strong>岗位允许多选，也可先参与单项任务，再根据双方意愿确定后续分工。
           </p>
         </div>
       </div>
@@ -144,8 +144,8 @@ const steps = [
         <div class="section-head reveal">
           <p class="section-label">02 / How</p>
           <div class="section-head-right">
-            <h2 class="section-title">加入流程很简单。</h2>
-            <p class="section-lead">不需要准备作品集，也不用一次说清所有事。先发一封邮件，剩下的慢慢聊。</p>
+            <h2 class="section-title">招募流程</h2>
+            <p class="section-lead">申请者通过邮件提交报名信息，经沟通与试做任务确认后，确定是否加入内务组。</p>
           </div>
         </div>
 
@@ -178,7 +178,7 @@ const steps = [
           </div>
           <div class="end-cta-actions">
             {mailHref ? (
-              <a class="btn btn--primary" href={mailHref}>发邮件给组委会 <span class="btn-arrow">↗</span></a>
+              <a class="btn btn--primary" href={mailHref}>发邮件给赛事组 <span class="btn-arrow">↗</span></a>
             ) : null}
             <a class="btn btn--ghost" href={u('/join/sponsor/')}>赞助与合作 <span class="btn-arrow">→</span></a>
           </div>

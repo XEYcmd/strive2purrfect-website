@@ -5,7 +5,7 @@ import { registerFaq } from '../data/faq';
 import { followChannels, registrationLabel, registrationState, site } from '../data/site';
 
 const title = "报名信息｜猫二杯 · STRIVE \"2\" PURRFECT";
-const description = "猫二杯报名登记：填写报名表，提交后会直接发送到组委会邮箱。仅限沈阳二中在校学生。";
+const description = "猫二杯报名登记：填写报名表，提交后会直接发送到赛事组邮箱。仅限沈阳二中在校学生。";
 const registerReady = registrationState === 'open';
 const formEndpoint = site.registerEndpoint || site.registerEmail;
 const formAction = formEndpoint ? `https://formsubmit.co/${formEndpoint}` : undefined;
@@ -30,10 +30,10 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
         <h1 class="page-title">报名登记。</h1>
         <p class="page-intro">
           {registerReady
-            ? '填完这张表，提交后会直接发到组委会邮箱。正式赛程与规则发布后，我们会通过你留下的联系方式确认。'
+            ? '填完这张表，提交后会直接发到赛事组邮箱。正式赛程与规则发布后，我们会通过你留下的联系方式确认。'
             : registrationState === 'closed'
               ? '报名通道尚未开启。正式报名开始后，这张表会在这里重新开放；可以先看规则与赛程，提前准备参赛信息。'
-              : '报名表已上线。表格会通过 FormSubmit 转发到组委会邮箱，收件邮箱确认后开放提交。'}仅限沈阳二中在校学生。
+              : '报名表已上线。表格会通过 FormSubmit 转发到赛事组邮箱，收件邮箱确认后开放提交。'}仅限沈阳二中在校学生。
         </p>
         <dl class="page-meta">
           <div class="page-meta-item">
@@ -155,7 +155,7 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           </div>
 
           <p class="form-note">
-            提交后，表单内容会经第三方服务 FormSubmit 转发到组委会邮箱。FormSubmit 会处理提交内容，并可能记录提交者的网络信息用于反滥用；本站不存储你的信息。详见
+            提交后，表单内容会经第三方服务 FormSubmit 转发到赛事组邮箱。FormSubmit 会处理提交内容，并可能记录提交者的网络信息用于反滥用；本站不存储你的信息。详见
             <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer">FormSubmit 隐私政策</a>。如果邮件发送失败，可以直接发邮件联系我们。
           </p>
         </form>
@@ -174,9 +174,9 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           var submitBtn = form.querySelector('button[type="submit"]');
           var qq = form.querySelector('input[name="QQ"]');
           var email = form.querySelector('input[name="邮箱"]');
-          var CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便组委会联系你。';
+          var CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便赛事组联系你。';
           var SUCCESS_MESSAGE = '提交成功。我们已经收到，会尽快通过 QQ 或邮箱联系你。';
-          var FAIL_MESSAGE = '发送失败。请稍后再试，或直接发邮件给组委会。';
+          var FAIL_MESSAGE = '发送失败。请稍后再试，或直接发邮件给赛事组。';
 
           function setStatus(message, state) {
             if (!statusEl) return;
@@ -298,12 +298,12 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           <article class="entry-step reveal">
             <p class="entry-step-no">STEP 01</p>
             <h3>邮件发出</h3>
-            <p>表单提交后，内容会直接转发到组委会邮箱。请确认 QQ 和邮箱填对，不然我们找不到你。</p>
+            <p>表单提交后，内容会直接转发到赛事组邮箱。请确认 QQ 和邮箱填对，不然我们找不到你。</p>
           </article>
           <article class="entry-step reveal" style="--delay: .05s">
             <p class="entry-step-no">STEP 02</p>
             <h3>等待确认</h3>
-            <p>组委会会通过 QQ 或邮箱联系你，确认信息并邀请你加入 QQ 群。如果长时间没消息，可以主动来问。</p>
+            <p>赛事组会通过 QQ 或邮箱联系你，确认信息并邀请你加入 QQ 群。如果长时间没消息，可以主动来问。</p>
           </article>
           <article class="entry-step reveal" style="--delay: .1s">
             <p class="entry-step-no">STEP 03</p>
@@ -384,14 +384,14 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           {contactMail ? (
             <a class="contact-card reveal" href={contactMail} style="--delay: .05s">
               <p class="contact-label">Channel 02</p>
-              <h3>组委会邮箱</h3>
+              <h3>赛事组邮箱</h3>
               <p>报名、申诉、赞助与加入内务组都可以走这个邮箱。</p>
               <span class="arrow-link">发邮件 <span>↗</span></span>
             </a>
           ) : (
             <div class="contact-card contact-card--muted reveal" style="--delay: .05s">
               <p class="contact-label">Channel 02</p>
-              <h3>组委会联系</h3>
+              <h3>赛事组联系</h3>
               <p>联系邮箱正在确认，确定后会在这里和公告中公布。</p>
               <span class="tag" style="margin-top: 20px;">待公布</span>
             </div>

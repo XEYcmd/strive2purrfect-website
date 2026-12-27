@@ -591,7 +591,7 @@
     const ajaxUrl = entryForm.dataset.ajax || '';
     const qqField = entryForm.querySelector<HTMLInputElement>('input[name="QQ"]');
     const emailField = entryForm.querySelector<HTMLInputElement>('input[name="邮箱"]');
-    const CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便组委会联系你。';
+    const CONTACT_REQUIRED = '请至少填写 QQ 或邮箱其中一项，方便赛事组联系你。';
 
     const syncContactValidity = (): void => {
       if (!qqField) return;
@@ -661,7 +661,7 @@
           setFormStatus('提交成功。我们已经收到，会尽快通过 QQ 或邮箱联系你。', 'success');
         })
         .catch(() => {
-          setFormStatus('发送失败。请稍后再试，或直接发邮件给组委会。', 'error');
+          setFormStatus('发送失败。请稍后再试，或直接发邮件给赛事组。', 'error');
         })
         .finally(() => {
           entryForm.removeAttribute('aria-busy');

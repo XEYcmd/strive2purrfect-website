@@ -10,62 +10,62 @@ const description =
 const email = site.registerEmail;
 const mailHref = contactMailto(
   '猫二杯赞助 / 合作',
-  '你好，我想和猫二杯谈赞助或合作。\n\n可以提供的内容：\n大致数量或预算：\n希望的露出方式：\n联系方式：\n'
+  '你好，我想和猫二杯谈赞助或合作。\n\n可提供的支持内容：\n大致数量或预算：\n期望的展示或致谢方式：\n联系方式：\n'
 );
 
 const needs = [
   {
     no: '01',
     title: '奖品与纪念周边',
-    desc: '选手奖品、纪念品、周边制作。实物或预算都欢迎，具体形式可以一起商量。',
+    desc: '支持选手奖品、参赛纪念品及赛事周边的制作，可采用实物或资金支持，具体形式由双方协商确定。',
   },
   {
     no: '02',
     title: '直播与剪辑支持',
-    desc: '导播、解说、切片，或提供直播软件、设备与技术支持。',
+    desc: '提供赛事导播、解说、影像剪辑等人员支持，或提供直播软件、设备及相关技术支持。',
   },
   {
     no: '03',
     title: '宣传与跨校合作',
-    desc: '转发公告、制作宣传图，或与其他学校社团联合推广。',
+    desc: '协助发布赛事信息、制作宣传物料，或与其他学校及社团开展联合宣传。',
   },
   {
     no: '04',
     title: '场地与设备',
-    desc: '如果后续有线下活动，场地、音响、投影、拍摄设备都很有用。',
+    desc: '如后续安排线下活动，可协商提供活动场地、音响、投影及拍摄设备等支持。',
   },
   {
     no: '05',
     title: '资金支持',
-    desc: '用于奖品、周边与网站维护。收支会公开说明，不会进个人口袋。',
+    desc: '资金主要用于奖品、周边及网站维护等赛事相关支出，收支情况将公开说明。',
   },
   {
     no: '06',
     title: '其他资源',
-    desc: '服务、渠道、技术、设计……任何能帮比赛办得更好的东西都可以聊。',
+    desc: '其他与赛事组织相关的服务、渠道、技术及设计资源，也可通过邮件协商合作。',
   },
 ];
 
 const steps = [
   {
     no: 'STEP 01',
-    title: '发邮件',
-    desc: '说明能提供什么、大致数量或预算，以及希望的露出方式。',
+    title: '提交合作意向',
+    desc: '通过邮件说明可提供的支持内容、大致数量或预算，以及期望的展示或致谢方式。',
   },
   {
     no: 'STEP 02',
-    title: '沟通需求',
-    desc: '我们确认比赛真正需要什么，避免收了用不上，也避免承诺做不到的事。',
+    title: '沟通实际需求',
+    desc: '双方确认赛事需求及合作条件，确保支持内容具有实际用途，且相关承诺具备可执行性。',
   },
   {
     no: 'STEP 03',
-    title: '确认方案',
-    desc: '写清支持内容、使用方式与公开说明，双方确认后再执行。',
+    title: '确认合作方案',
+    desc: '明确支持内容、使用方式及公开说明事项，经双方确认后执行。',
   },
   {
     no: 'STEP 04',
-    title: '落地与致谢',
-    desc: '在公告、网站与比赛现场致谢，赛后同步支持的使用情况。',
+    title: '执行与反馈',
+    desc: '按照确认方案落实合作事项，在公告、网站及相关赛事物料中予以致谢，并在赛后反馈资源或资金的使用情况。',
   },
 ];
 
@@ -73,17 +73,17 @@ const principles = [
   {
     no: '01',
     title: '公开透明',
-    desc: '所有赞助会公开说明，包括用途与致谢方式。',
+    desc: '公开说明赞助内容、实际用途及致谢方式。',
   },
   {
     no: '02',
     title: '不影响公平',
-    desc: '不换取裁判、赛制或成绩上的特殊待遇，比赛规则对所有人一样。',
+    desc: '赞助与合作不得附带裁判、赛制或成绩方面的特殊待遇，赛事规则统一适用于所有参赛者。',
   },
   {
     no: '03',
     title: '量力而行',
-    desc: '学生组织预算有限，支持不分大小。能帮上一点，我们就很感谢。',
+    desc: '根据赛事实际需求和双方执行能力确定合作内容，不作出超出实际能力的安排或承诺。',
   },
 ];
 ---
@@ -101,9 +101,9 @@ const principles = [
           <span class="current">Sponsor</span>
         </nav>
         <p class="eyebrow">Join / 赞助与合作</p>
-        <h1 class="page-title">爆点金币，<br />或者爆点资源。</h1>
+        <h1 class="page-title">赞助与资源合作</h1>
         <p class="page-intro">
-          猫二杯是学生自发组织的比赛，预算有限，但想把每个环节都尽量办完整。奖品、周边、设备、直播技术、场地或宣传资源都欢迎。我们不接受影响比赛公平的赞助，所有支持都会公开说明。
+          猫二杯是由学生自发组织的非商业赛事。为完善赛事保障，现接受奖品、周边、设备、直播技术、场地及宣传资源等形式的赞助与合作。各项支持将公开说明，且不影响赛事规则、裁判及成绩的公平性。
         </p>
         <dl class="page-meta">
           <div class="page-meta-item">
@@ -131,8 +131,8 @@ const principles = [
         <div class="section-head reveal">
           <p class="section-label">01 / Needs</p>
           <div class="section-head-right">
-            <h2 class="section-title">比赛需要什么。</h2>
-            <p class="section-lead">不一定要直接给钱。很多东西对比赛来说比预算更缺，也更难买。</p>
+            <h2 class="section-title">合作需求</h2>
+            <p class="section-lead">合作方可根据实际条件提供资金、实物、技术、场地或宣传等支持，具体形式由双方协商确定。</p>
           </div>
         </div>
 
@@ -151,7 +151,7 @@ const principles = [
         <div class="notice reveal" style="margin-top: 34px;">
           <span class="notice-mark">NOTE</span>
           <p>
-            <strong>目前比赛以线上为主。</strong>场地与线下设备的需求视后续安排而定；如果你能提供这类资源，也可以先邮件说明，我们会根据实际计划联系你。
+            <strong>本赛事现阶段以线上形式为主，</strong>场地及线下设备需求将根据后续安排确定。具备相关资源的合作方可通过邮件先行说明，赛事组将结合实际计划进行联系。
           </p>
         </div>
       </div>
@@ -162,8 +162,8 @@ const principles = [
         <div class="section-head reveal">
           <p class="section-label">02 / Process</p>
           <div class="section-head-right">
-            <h2 class="section-title">合作怎么开始。</h2>
-            <p class="section-lead">先把能提供的和支持方式说清楚，剩下的我们一起来对。</p>
+            <h2 class="section-title">合作流程</h2>
+            <p class="section-lead">合作事项按照需求沟通、方案确认、执行及反馈的顺序推进。</p>
           </div>
         </div>
 
@@ -185,7 +185,7 @@ const principles = [
           <p class="section-label">03 / Principles</p>
           <div class="section-head-right">
             <h2 class="section-title">我们会守住的底线。</h2>
-            <p class="section-lead">赞助能让比赛办得更好，但不能改变比赛本身。</p>
+            <p class="section-lead">赞助与合作应遵循公开透明、公平竞技及量力而行的原则。</p>
           </div>
         </div>
 
@@ -206,9 +206,9 @@ const principles = [
         <div class="end-cta reveal">
           <div class="end-cta-copy">
             <p class="eyebrow">Contact / 联系方式</p>
-            <h2 class="section-title">有资源，就聊聊。</h2>
+            <h2 class="section-title">合作联系</h2>
             <p class="section-lead">
-              发邮件说明能提供什么、大致数量或预算，以及希望的露出方式。我们会回信确认细节，再决定怎么合作。
+              有意向合作的个人或组织，可通过邮件说明支持内容、大致数量或预算，以及期望的展示方式。赛事组将回复邮件并沟通具体细节，经双方确认后确定合作方案。
             </p>
             {email ? (
               <p class="contact-email">Email / <a href={mailHref ?? `mailto:${email}`}>{email}</a></p>
