@@ -2,8 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JoinSection from '../components/JoinSection.astro';
 import { u } from '../lib/base';
-import { faqCount, faqGroups } from '../data/faq';
-import { followChannels, registrationLabel, site } from '../data/site';
+import { faqGroups } from '../data/faq';
+import { followChannels, site } from '../data/site';
 
 const title = "常见问题｜猫二杯 · STRIVE \"2\" PURRFECT";
 const description = "猫二杯常见问题：参赛资格、报名方式、设备与录屏、成绩提交、直播、申诉与奖品发放。";
@@ -24,26 +24,8 @@ const tencentChannel = followChannels.find((channel) => channel.key === 'channel
           <span class="current">FAQ</span>
         </nav>
         <p class="eyebrow">FAQ / 常见问题</p>
-        <h1 class="page-title">你可能想问的。</h1>
+        <h1 class="page-title">你可能想问的</h1>
         <p class="page-intro">报名、赛制、设备和规则的问题，能在这里找到答案就先看这里。找不到就发邮件，别自己憋着。</p>
-        <dl class="page-meta">
-          <div class="page-meta-item">
-            <dt>Questions / 问题</dt>
-            <dd>{faqCount} 条</dd>
-          </div>
-          <div class="page-meta-item">
-            <dt>Updated / 更新</dt>
-            <dd>2026.12</dd>
-          </div>
-          <div class="page-meta-item">
-            <dt>Entry / 报名</dt>
-            <dd>{registrationLabel}</dd>
-          </div>
-          <div class="page-meta-item">
-            <dt>Contact / 联系</dt>
-            <dd>{contactMail ? <a href={contactMail}>赛事组邮箱</a> : '待公布'}</dd>
-          </div>
-        </dl>
       </div>
     </section>
 
