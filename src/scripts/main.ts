@@ -558,8 +558,10 @@
     const qrIdLabel = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-id-label]');
     const qrId = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-id]');
     const qrAction = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-action]');
+    const qrHint = qrDialog.querySelector<HTMLElement>('[data-qr-dialog-hint]');
     const qrLink = qrDialog.querySelector<HTMLAnchorElement>('[data-qr-dialog-link]');
     const qrClose = qrDialog.querySelector<HTMLButtonElement>('[data-qr-close]');
+    const defaultQrHint = qrHint?.textContent || '';
     let qrReturnFocus: HTMLElement | null = null;
 
     const markQrImageLoaded = (): void => {
@@ -581,6 +583,7 @@
         if (qrIdLabel) qrIdLabel.textContent = data.qrIdLabel || '';
         if (qrId) qrId.textContent = data.qrId || '';
         if (qrAction) qrAction.textContent = data.qrAction || '打开链接';
+        if (qrHint) qrHint.textContent = data.qrHint || defaultQrHint;
         if (qrLink) qrLink.href = data.qrUrl || '#';
         if (qrImage) {
           qrImage.classList.remove('is-loaded');

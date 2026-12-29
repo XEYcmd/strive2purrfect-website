@@ -2,12 +2,13 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { u } from '../../lib/base';
 import { contactMailto } from '../../lib/mail';
-import { site } from '../../data/site';
+import { followChannels, site } from '../../data/site';
 
 const title = '赞助与合作｜猫二杯 · STRIVE "2" PURRFECT';
 const description =
   '猫二杯赞助与合作：欢迎奖品、周边、直播技术、场地、宣传资源或其他支持。所有赞助会公开说明，不换取裁判、赛制或成绩上的特殊待遇。';
 const email = site.registerEmail;
+const afdian = followChannels.find((channel) => channel.key === 'afdian')!;
 const mailHref = contactMailto(
   '猫二杯赞助 / 合作',
   '你好，我想和猫二杯谈赞助或合作。\n\n可提供的支持内容：\n大致数量或预算：\n期望的展示或致谢方式：\n联系方式：\n'
@@ -37,7 +38,7 @@ const needs = [
   {
     no: '05',
     title: '资金支持',
-    desc: '资金主要用于奖品、周边及网站维护等赛事相关支出，收支情况将公开说明。',
+    desc: '资金主要用于奖品、周边及网站维护等赛事相关支出，收支情况将公开说明。也可通过爱发电直接支持。',
   },
   {
     no: '06',
@@ -208,7 +209,7 @@ const principles = [
             <p class="eyebrow">Contact / 联系方式</p>
             <h2 class="section-title">合作联系</h2>
             <p class="section-lead">
-              有意向合作的个人或组织，可通过邮件说明支持内容、大致数量或预算，以及期望的展示方式。赛事组将回复邮件并沟通具体细节，经双方确认后确定合作方案。
+              有意向合作的个人或组织，可通过邮件说明支持内容、大致数量或预算，以及期望的展示方式。赛事组将回复邮件并沟通具体细节，经双方确认后确定合作方案。也可以直接通过爱发电支持赛事筹备。
             </p>
             {email ? (
               <p class="contact-email">Email / <a href={mailHref ?? `mailto:${email}`}>{email}</a></p>
@@ -220,6 +221,9 @@ const principles = [
             {mailHref ? (
               <a class="btn btn--primary" href={mailHref}>发邮件谈合作 <span class="btn-arrow">↗</span></a>
             ) : null}
+            <a class="btn btn--ghost" href={afdian.url} target="_blank" rel="noopener noreferrer">
+              爱发电支持 <span class="btn-arrow">↗</span>
+            </a>
             <a class="btn btn--ghost" href={u('/join/staff/')}>内务组招募 <span class="btn-arrow">→</span></a>
           </div>
         </div>

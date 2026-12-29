@@ -22,13 +22,20 @@ const columns: Array<{ title: string; links: FooterLink[]; label: string }> = [
         <div class="footer-col">
           <p class="footer-col-title">{column.title}</p>
           <nav class="footer-links" aria-label={column.label}>
-            {column.links.map((link) =>
-              link.href ? (
-                <a href={u(link.href)}>{link.label}</a>
+            {column.links.map((link) => {
+              const external = link.href ? /^https?:\/\//.test(link.href) : false;
+              return link.href ? (
+                <a
+                  href={external ? link.href : u(link.href)}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                >
+                  {link.label}
+                </a>
               ) : (
                 <span class="footer-link-muted">{link.label}</span>
-              )
-            )}
+              );
+            })}
           </nav>
         </div>
       ))}

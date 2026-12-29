@@ -2089,6 +2089,16 @@ body.nav-open .nav-toggle span:nth-child(2) {
   background: linear-gradient(150deg, rgba(185, 228, 255, 0.075), transparent 58%), var(--bg-2);
 }
 
+.follow-card--afdian {
+  --follow-accent: #c0a8ff;
+  grid-column: 1 / -1;
+  background: linear-gradient(150deg, rgba(148, 108, 230, 0.24), transparent 58%), var(--bg-2);
+}
+
+.follow-card--afdian .follow-desc {
+  max-width: 52ch;
+}
+
 .follow-card::before {
   content: "";
   position: absolute;

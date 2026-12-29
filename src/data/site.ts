@@ -79,7 +79,7 @@ export interface JoinRole {
 }
 
 export interface FollowChannel {
-  key: 'qq' | 'channel';
+  key: 'qq' | 'channel' | 'afdian';
   kicker: string;
   platform: string;
   name: string;
@@ -90,9 +90,11 @@ export interface FollowChannel {
   url: string;
   action: string;
   desc: string;
+  /** 二维码弹窗中的提示；未填时使用默认文案 */
+  hint?: string;
 }
 
-/** 官方关注渠道。二维码由官方群 / 频道名片裁切，已校验可扫描。 */
+/** 官方关注渠道。二维码由官方群 / 频道名片裁切或按官方主页生成，已校验可扫描。 */
 export const followChannels: FollowChannel[] = [
   {
     key: 'qq',
@@ -119,6 +121,20 @@ export const followChannels: FollowChannel[] = [
     url: 'https://pd.qq.com/s/cqaf8naxxk?b=5',
     action: '打开腾讯频道',
     desc: '赛事动态、规则更新与赛后内容会同步到频道，关注后不容易漏消息。',
+  },
+  {
+    key: 'afdian',
+    kicker: 'Afdian / 爱发电',
+    platform: '爱发电',
+    name: '猫二杯官方赛事组',
+    idLabel: '爱发电 ID',
+    id: 'strive2purrfect',
+    qr: '/assets/img/afdian-qr.webp',
+    qrSmall: '/assets/img/afdian-qr-400.webp',
+    url: 'https://afdian.com/a/strive2purrfect',
+    action: '前往爱发电支持',
+    desc: '如果愿意为猫二杯的赛事筹备助力，可以通过爱发电支持我们；相关资金将用于奖品、周边及网站维护等赛事支出。',
+    hint: '用手机扫码，或在手机上直接打开爱发电页面支持我们。',
   },
 ];
 
@@ -160,8 +176,8 @@ export const site = {
   ] satisfies FooterLink[],
   footerFollow: [
     ...followChannels.map((channel) => ({
-      href: '/#follow',
-      label: `${channel.platform} · ${channel.id}`,
+      href: channel.key === 'afdian' ? channel.url : '/#follow',
+      label: channel.key === 'afdian' ? '爱发电 · 支持赛事' : `${channel.platform} · ${channel.id}`,
     })),
     { label: 'Bilibili · 待公布', muted: true },
   ] satisfies FooterLink[],
