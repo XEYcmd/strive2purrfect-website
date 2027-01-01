@@ -100,7 +100,7 @@ export const followChannels: FollowChannel[] = [
     key: 'qq',
     kicker: 'QQ Group / QQ 群',
     platform: 'QQ 群',
-    name: '猫二杯官方群',
+    name: '猫二杯赛事交流群',
     idLabel: '群号',
     id: '1044975977',
     qr: '/assets/img/qq-group-qr.webp',
